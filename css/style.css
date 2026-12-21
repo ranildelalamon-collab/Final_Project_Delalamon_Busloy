@@ -654,3 +654,135 @@ footer p {
 .contact-container button:hover {
     background-color: #B18A68;
 }
+
+/* =========================
+   LIVORA ACCOUNT PAGE
+========================= */
+
+.account-section {
+    min-height: 650px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 60px 20px;
+
+    background-color: #F8F5F0;
+}
+
+.account-box {
+    width: 100%;
+    max-width: 450px;
+
+    padding: 40px;
+
+    background-color: white;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.account-box h2 {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.account-subtitle {
+    text-align: center;
+    color: #81766D;
+    margin-bottom: 30px;
+}
+
+.account-box h3 {
+    font-size: 23px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.account-box label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.account-box input {
+    width: 100%;
+    padding: 13px;
+
+    margin-bottom: 20px;
+
+    border: 1px solid #D5C8BB;
+    outline: none;
+
+    font-size: 14px;
+}
+
+.account-box input:focus {
+    border-color: #B18A68;
+}
+
+.account-box button {
+    width: 100%;
+    padding: 14px;
+
+    background-color: #352A24;
+    color: white;
+
+    border: none;
+
+    font-size: 15px;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.account-box button:hover {
+    background-color: #B18A68;
+}
+
+.switch-form {
+    text-align: center;
+    margin-top: 25px;
+
+    font-size: 14px;
+    color: #81766D;
+}
+
+.switch-form a {
+    color: #A47B58;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.switch-form a:hover {
+    text-decoration: underline;
+}
+
+#loginMessage,
+#registerMessage {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+#userAccount {
+    text-align: center;
+}
+
+#userAccount p {
+    margin: 15px 0;
+    color: #71665D;
+}
+
+@media screen and (max-width: 768px) {
+
+    .account-box {
+        padding: 30px 22px;
+    }
+
+    .account-box h2 {
+        font-size: 25px;
+    }
+
+}

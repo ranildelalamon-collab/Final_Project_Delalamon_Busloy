@@ -225,3 +225,165 @@ if (contactForm) {
 updateCartCount();
 
 displayCart();
+
+// =========================
+// ACCOUNT SYSTEM
+// =========================
+
+// SHOW CREATE ACCOUNT
+function showCreateAccount() {
+
+    document.getElementById("signInForm").style.display = "none";
+
+    document.getElementById("createAccountForm").style.display = "block";
+
+}
+
+
+// SHOW SIGN IN
+function showSignIn() {
+
+    document.getElementById("createAccountForm").style.display = "none";
+
+    document.getElementById("signInForm").style.display = "block";
+
+}
+
+
+// CREATE ACCOUNT
+let registerForm = document.getElementById("registerForm");
+
+if (registerForm) {
+
+    registerForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        let name = document.getElementById("registerName").value;
+        let email = document.getElementById("registerEmail").value;
+        let password = document.getElementById("registerPassword").value;
+        let confirmPassword = document.getElementById("confirmPassword").value;
+
+        let message = document.getElementById("registerMessage");
+
+        if (password !== confirmPassword) {
+
+            message.textContent = "Passwords do not match!";
+            message.style.color = "red";
+
+            return;
+
+        }
+
+        let accounts = JSON.parse(localStorage.getItem("accounts")) || [];
+
+        let existingAccount = accounts.find(function(account) {
+            return account.email.toLowerCase() === email.toLowerCase();
+        });
+
+        if (existingAccount) {
+
+            message.textContent = "Email already registered!";
+            message.style.color = "red";
+
+            return;
+
+        }
+
+        accounts.push({
+            name: name,
+            email: email,
+            password: password
+        });
+
+        localStorage.setItem("accounts", JSON.stringify(accounts));
+
+        message.textContent = "Account created successfully!";
+        message.style.color = "green";
+
+        registerForm.reset();
+
+    });
+
+}
+
+
+// SIGN IN
+let loginForm = document.getElementById("loginForm");
+
+if (loginForm) {
+
+    loginForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        let email = document.getElementById("loginEmail").value;
+        let password = document.getElementById("loginPassword").value;
+
+        let accounts = JSON.parse(localStorage.getItem("accounts")) || [];
+
+        let user = accounts.find(function(account) {
+
+            return account.email.toLowerCase() === email.toLowerCase()
+                && account.password === password;
+
+        });
+
+        let message = document.getElementById("loginMessage");
+
+        if (user) {
+
+            localStorage.setItem("loggedInUser", JSON.stringify(user));
+
+            showUserAccount(user);
+
+        } else {
+
+            message.textContent = "Incorrect email or password!";
+            message.style.color = "red";
+
+        }
+
+    });
+
+}
+
+
+// SHOW ACCOUNT INFORMATION
+function showUserAccount(user) {
+
+    document.getElementById("signInForm").style.display = "none";
+
+    document.getElementById("createAccountForm").style.display = "none";
+
+    document.getElementById("userAccount").style.display = "block";
+
+    document.getElementById("userName").textContent =
+        "Name: " + user.name;
+
+    document.getElementById("userEmail").textContent =
+        "Email: " + user.email;
+
+}
+
+
+// SIGN OUT
+function signOut() {
+
+    localStorage.removeItem("loggedInUser");
+
+    document.getElementById("userAccount").style.display = "none";
+
+    document.getElementById("signInForm").style.display = "block";
+
+}
+
+
+// CHECK LOGGED IN USER
+let savedUser = JSON.parse(localStorage.getItem("loggedInUser"));
+
+if (savedUser && document.getElementById("userAccount")) {
+
+    showUserAccount(savedUser);
+
+}
