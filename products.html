@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LIVORA | Our Products</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header>
+
+        <h1 class="logo">LIVORA</h1>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="products.html">Products</a>
+            <a href="contact.html">Contact</a>
+            <a href="login.html">Sign In</a>
+            <a href="cart.html">🛒 Cart <span id="cart-count">0</span></a>
+        </nav>
+
+    </header>
+
+
+    <!-- PRODUCT SECTION -->
+    <section class="featured">
+
+        <h2>Our Furniture Collection</h2>
+
+        <p>
+            Discover furniture designed to bring comfort,
+            beauty, and style into your home.
+        </p>
+
+        <div class="product-container">
+
+            <!-- PRODUCT 1 -->
+            <div class="product">
+
+                <img src="images/sofa.jpg" alt="Modern Sofa">
+
+                <h3>Modern Sofa</h3>
+
+                <p>₱12,500</p>
+
+                <button onclick="addToCart('Modern Sofa', 12500)">
+                    🛒 Add to Cart
+                </button>
+
+            </div>
+
+
+            <!-- PRODUCT 2 -->
+            <div class="product">
+
+                <img src="images/chair.jpg" alt="Wooden Chair">
+
+                <h3>Wooden Chair</h3>
+
+                <p>₱3,500</p>
+
+                <button onclick="addToCart('Wooden Chair', 3500)">
+                    🛒 Add to Cart
+                </button>
+
+            </div>
+
+
+            <!-- PRODUCT 3 -->
+            <div class="product">
+
+                <img src="images/table.jpg" alt="Coffee Table">
+
+                <h3>Coffee Table</h3>
+
+                <p>₱5,000</p>
+
+                <button onclick="addToCart('Coffee Table', 5000)">
+                    🛒 Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>© 2026 LIVORA Furniture Store. All Rights Reserved.</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

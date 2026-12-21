@@ -1,4 +1,3 @@
-
 /* =========================
    GENERAL STYLING
 ========================= */
@@ -76,8 +75,6 @@ nav a:hover {
     background-color: #352A24;
 }
 
-/* SLIDER CONTAINER */
-
 .hero-slides {
     position: absolute;
     top: 0;
@@ -91,8 +88,6 @@ nav a:hover {
     transition: transform 0.7s ease-in-out;
 }
 
-/* SLIDE IMAGES */
-
 .hero-slide {
     flex: 0 0 100%;
     width: 100%;
@@ -103,8 +98,6 @@ nav a:hover {
 
     position: relative;
 }
-
-/* DARK OVERLAY */
 
 .hero-slide::before {
     content: "";
@@ -225,6 +218,7 @@ nav a:hover {
     margin-bottom: 45px;
 }
 
+
 /* PRODUCT LAYOUT */
 
 .product-container {
@@ -274,6 +268,62 @@ nav a:hover {
 .product p {
     color: #A47B58;
     margin: 0 18px;
+}
+
+
+/* =========================
+   ADD TO CART BUTTON
+========================= */
+
+.product button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 12px;
+
+    background-color: #352A24;
+    color: white;
+
+    border: none;
+    border-radius: 4px;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.product button:hover {
+    background-color: #B18A68;
+    transform: translateY(-2px);
+}
+
+.product button:active {
+    transform: scale(0.97);
+}
+
+
+/* =========================
+   CART NOTIFICATION
+========================= */
+
+#cart-count {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: #B18A68;
+    color: white;
+
+    min-width: 20px;
+    height: 20px;
+
+    padding: 2px 6px;
+    margin-left: 4px;
+
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: bold;
 }
 
 
@@ -419,4 +469,188 @@ footer p {
     .about-image img {
         height: 300px;
     }
+}
+
+
+/* =========================
+   LOGIN PAGE
+========================= */
+
+.login-section {
+    min-height: 650px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 50px 20px;
+
+    background-color: #F8F5F0;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 420px;
+
+    background-color: white;
+
+    padding: 40px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.login-box h2 {
+    text-align: center;
+    font-size: 30px;
+
+    margin-bottom: 10px;
+}
+
+.login-box > p {
+    text-align: center;
+    color: #81766D;
+
+    margin-bottom: 30px;
+}
+
+.login-box label {
+    display: block;
+
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.login-box input {
+    width: 100%;
+
+    padding: 13px;
+    margin-bottom: 20px;
+
+    border: 1px solid #D5C8BB;
+    outline: none;
+
+    font-size: 14px;
+}
+
+.login-box input:focus {
+    border-color: #B18A68;
+}
+
+.login-box button {
+    width: 100%;
+
+    padding: 14px;
+
+    background-color: #352A24;
+    color: white;
+
+    border: none;
+
+    font-size: 15px;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.login-box button:hover {
+    background-color: #B18A68;
+}
+
+#login-message {
+    margin-top: 20px;
+    color: #352A24;
+    font-size: 14px;
+}
+
+
+/* =========================
+   CONTACT PAGE
+========================= */
+
+.contact-section {
+    min-height: 650px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 60px 20px;
+
+    background-color: #F8F5F0;
+}
+
+.contact-container {
+    width: 100%;
+    max-width: 600px;
+
+    background-color: white;
+
+    padding: 40px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.contact-container h2 {
+    text-align: center;
+    font-size: 32px;
+
+    margin-bottom: 12px;
+}
+
+.contact-container > p {
+    text-align: center;
+    color: #81766D;
+
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.contact-container label {
+    display: block;
+
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.contact-container input,
+.contact-container textarea {
+    width: 100%;
+
+    padding: 13px;
+    margin-bottom: 20px;
+
+    border: 1px solid #D5C8BB;
+    outline: none;
+
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.contact-container input:focus,
+.contact-container textarea:focus {
+    border-color: #B18A68;
+}
+
+.contact-container textarea {
+    resize: vertical;
+}
+
+.contact-container button {
+    width: 100%;
+
+    padding: 14px;
+
+    background-color: #352A24;
+    color: white;
+
+    border: none;
+
+    font-size: 15px;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.contact-container button:hover {
+    background-color: #B18A68;
 }
