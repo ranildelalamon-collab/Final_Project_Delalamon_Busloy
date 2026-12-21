@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,10 +10,12 @@
 
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
-    <!-- Navigation Bar -->
+    <!-- NAVIGATION BAR -->
     <header>
+
         <h1 class="logo">LIVORA</h1>
 
         <nav>
@@ -22,12 +25,34 @@
             <a href="contact.html">Contact</a>
             <a href="login.html">Sign In</a>
         </nav>
+
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero">
 
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero">
+
+        <!-- SLIDER IMAGES -->
+        <div class="hero-slides">
+
+            <div class="hero-slide active"
+                style="background-image: url('images/hero.jpg');">
+            </div>
+
+            <div class="hero-slide"
+                style="background-image: url('images/hero2.jpg');">
+            </div>
+
+            <div class="hero-slide"
+                style="background-image: url('images/hero3.jpg');">
+            </div>
+
+        </div>
+
+
+        <!-- HERO TEXT -->
         <div class="hero-content">
+
             <h2>Make Your Space Feel Like Home.</h2>
 
             <p>
@@ -38,44 +63,80 @@
             <a href="products.html" class="shop-btn">
                 Shop Now
             </a>
+
         </div>
+
+
+        <!-- SLIDER BUTTONS -->
+        <button class="slider-btn prev" onclick="previousImage()">
+            &#10094;
+        </button>
+
+        <button class="slider-btn next" onclick="nextImage()">
+            &#10095;
+        </button>
 
     </section>
 
-    <!-- Featured Products -->
+
+    <!-- FEATURED PRODUCTS -->
     <section class="featured">
 
         <h2>Featured Collection</h2>
+
         <p>Explore our selected furniture pieces.</p>
+
 
         <div class="product-container">
 
             <div class="product">
+
                 <img src="images/sofa.jpg" alt="Modern Sofa">
+
                 <h3>Modern Sofa</h3>
+
                 <p>₱12,500</p>
+
             </div>
 
+
             <div class="product">
+
                 <img src="images/chair.jpg" alt="Wooden Chair">
+
                 <h3>Wooden Chair</h3>
+
                 <p>₱3,500</p>
+
             </div>
 
+
             <div class="product">
+
                 <img src="images/table.jpg" alt="Coffee Table">
+
                 <h3>Coffee Table</h3>
+
                 <p>₱5,000</p>
+
             </div>
 
         </div>
 
     </section>
 
-    <!-- Footer -->
+
+    <!-- FOOTER -->
     <footer>
+
         <p>© 2026 LIVORA Furniture Store. All Rights Reserved.</p>
+
     </footer>
 
+
+    <!-- JAVASCRIPT -->
+    <script src="js/script.js"></script>
+
 </body>
+
 </html>
