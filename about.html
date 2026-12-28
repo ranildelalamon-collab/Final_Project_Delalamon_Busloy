@@ -1,66 +1,149 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>About Us | LIVORA</title>
-
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <!-- Navigation Bar -->
+    <!-- HEADER -->
     <header>
-        <h1 class="logo">LIVORA</h1>
+        <div class="brand-logo">
+            <a href="index.html">
+                <img src="images/livora-logo.png" alt="LIVORA Logo">
+            </a>
+            <h1>LIVORA</h1>
+        </div>
 
         <nav>
             <a href="index.html">Home</a>
-            <a href="about.html">About</a>
             <a href="products.html">Products</a>
+            <a href="about.html">About</a>
             <a href="contact.html">Contact</a>
-            <a href="login.html">Sign In</a>
+            <a href="login.html" class="signin-btn" id="navAccount">Sign In</a>
         </nav>
     </header>
 
-    <!-- About Section -->
-    <section class="about">
-
-        <div class="about-content">
-
-            <h2>About LIVORA</h2>
-
+    <!-- ABOUT INTRO -->
+    <section class="about-hero">
+        <div class="about-hero-content">
+            <p class="about-label">GET TO KNOW US</p>
+            <h2>Creating Spaces<br>That Feel Like Home.</h2>
             <p>
-                Welcome to LIVORA, your destination for
-                beautiful and comfortable furniture.
+                At LIVORA, we believe furniture is more than just something
+                that fills a room. It helps create spaces where life happens,
+                memories are made, and comfort begins.
             </p>
-
-            <p>
-                We believe that every home deserves furniture
-                that combines comfort, quality, and style.
-                Our goal is to help customers create spaces
-                where they can relax and feel at home.
-            </p>
-
-            <p>
-                From modern living room furniture to simple
-                and elegant home pieces, LIVORA brings
-                comfort and beauty into everyday living.
-            </p>
-
         </div>
 
-        <div class="about-image">
+        <div class="about-hero-image">
             <img src="images/hero.jpg" alt="LIVORA Furniture Collection">
         </div>
-
     </section>
 
-    <!-- Footer -->
+    <!-- OUR STORY -->
+    <section class="about-story">
+        <div class="about-story-image">
+            <img src="images/hero3.jpg" alt="Comfortable living room furniture">
+        </div>
+
+        <div class="about-story-content">
+            <p class="about-label">OUR STORY</p>
+            <h2>A Home Begins With the Right Details.</h2>
+
+            <p>
+                Welcome to LIVORA, your destination for beautiful and
+                comfortable furniture. We aim to make finding the right
+                furniture simple and enjoyable.
+            </p>
+
+            <p>
+                From cozy living room pieces to functional bedroom,
+                dining, and office furniture, our collection brings
+                together comfort, style, and everyday practicality.
+            </p>
+
+            <p>
+                We want every space to reflect the people who live in it.
+                That is why we believe in furniture that makes a house
+                feel more like home.
+            </p>
+        </div>
+    </section>
+
+    <!-- MISSION AND VISION -->
+    <section class="about-purpose">
+        <div class="purpose-heading">
+            <p class="about-label">WHAT WE STAND FOR</p>
+            <h2>Our Purpose</h2>
+        </div>
+
+        <div class="purpose-container">
+            <div class="purpose-card">
+                <h3>Our Mission</h3>
+                <p>
+                    To provide furniture inspiration and selections that
+                    combine comfort, functionality, and style, helping
+                    customers create spaces they truly enjoy.
+                </p>
+            </div>
+
+            <div class="purpose-card">
+                <h3>Our Vision</h3>
+                <p>
+                    To become a trusted furniture destination known for
+                    making beautiful, comfortable, and welcoming spaces
+                    accessible to every home.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CLOSING MESSAGE -->
+    <section class="about-message">
+        <h2>Comfort. Style. Living.</h2>
+        <p>
+            LIVORA — Furniture made for the way you live.
+        </p>
+        <a href="products.html">Explore Our Collection</a>
+    </section>
+
+    <!-- FOOTER -->
     <footer>
-        <p>© 2026 LIVORA Furniture Store. All Rights Reserved.</p>
+        <div class="footer-grid">
+            <div>
+                <h3>About LIVORA</h3>
+                <p>
+                    Comfort and style for every home.<br>
+                    Quality furniture for every room.<br>
+                    Made for the way you live.
+                </p>
+            </div>
+
+            <div>
+                <h3>Explore</h3>
+                <a href="index.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="about.html">About</a>
+                <a href="login.html">My Account</a>
+            </div>
+
+            <div>
+                <h3>Contact Us</h3>
+                <p>Phone: 09XX XXX XXXX</p>
+                <p>Email: youremail@example.com</p>
+                <p>Address: Your Street, City</p>
+                <p>Hours: Mon to Sat, 9AM to 6PM</p>
+            </div>
+        </div>
+
+        <p class="copyright">
+            © 2026 LIVORA Furniture Store. All Rights Reserved.
+        </p>
     </footer>
 
+    <script src="js/script.js"></script>
 </body>
 </html>

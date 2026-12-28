@@ -1,109 +1,130 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>LIVORA | Our Products</title>
-
     <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
 
-    <!-- NAVIGATION BAR -->
+    <!-- HEADER -->
     <header>
-
-        <h1 class="logo">LIVORA</h1>
+        <div class="brand-logo">
+            <a href="index.html">
+                <img src="images/livora-logo.png" alt="LIVORA Logo">
+            </a>
+            <h1>LIVORA</h1>
+        </div>
 
         <nav>
             <a href="index.html">Home</a>
-            <a href="about.html">About</a>
             <a href="products.html">Products</a>
+            <a href="about.html">About</a>
             <a href="contact.html">Contact</a>
-            <a href="login.html">Sign In</a>
-            <a href="cart.html">🛒 Cart <span id="cart-count">0</span></a>
+            <a href="login.html" class="signin-btn" id="navAccount">Sign In</a>
         </nav>
-
     </header>
 
-
-    <!-- PRODUCT SECTION -->
-    <section class="featured">
-
-        <h2>Our Furniture Collection</h2>
-
+    <!-- PRODUCTS INTRODUCTION -->
+    <section class="catalog-intro">
+        <p class="catalog-label">THE LIVORA COLLECTION</p>
+        <h2>Furniture for Every Space</h2>
         <p>
-            Discover furniture designed to bring comfort,
-            beauty, and style into your home.
+            Discover thoughtfully selected furniture that brings
+            comfort, function, and timeless style into your home.
+        </p>
+    </section>
+
+    <!-- PRODUCT COLLECTION -->
+    <section class="catalog-section">
+
+        <!-- SEARCH -->
+        <div class="catalog-search">
+            <input
+                type="text"
+                id="productSearch"
+                placeholder="Search furniture..."
+            >
+        </div>
+
+        <!-- CATEGORY FILTERS -->
+        <div class="category-filters">
+            <button class="filter-btn active" onclick="filterProducts('All')">
+                All Products
+            </button>
+
+            <button class="filter-btn" onclick="filterProducts('Living Room')">
+                Living Room
+            </button>
+
+            <button class="filter-btn" onclick="filterProducts('Dining Room')">
+                Dining Room
+            </button>
+
+            <button class="filter-btn" onclick="filterProducts('Bedroom')">
+                Bedroom
+            </button>
+
+            <button class="filter-btn" onclick="filterProducts('Office Room')">
+                Office Room
+            </button>
+        </div>
+
+        <!-- PRODUCT COUNT -->
+        <div class="catalog-heading">
+            <h3 id="categoryTitle">All Products</h3>
+            <p id="productCount">24 products</p>
+        </div>
+
+        <!-- PRODUCTS WILL APPEAR HERE -->
+        <div class="product-container" id="productContainer">
+        </div>
+
+        <!-- NO RESULTS -->
+        <p id="noProducts" class="no-products" style="display: none;">
+            No products found. Try another search.
         </p>
 
-        <div class="product-container">
+    </section>
 
-            <!-- PRODUCT 1 -->
-            <div class="product">
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
 
-                <img src="images/sofa.jpg" alt="Modern Sofa">
-
-                <h3>Modern Sofa</h3>
-
-                <p>₱12,500</p>
-
-                <button onclick="addToCart('Modern Sofa', 12500)">
-                    🛒 Add to Cart
-                </button>
-
+            <div id="about">
+                <h3>About LIVORA</h3>
+                <p>
+                    Comfort and style for every home.<br>
+                    Quality furniture for every room.<br>
+                    Made for the way you live.
+                </p>
             </div>
 
-
-            <!-- PRODUCT 2 -->
-            <div class="product">
-
-                <img src="images/chair.jpg" alt="Wooden Chair">
-
-                <h3>Wooden Chair</h3>
-
-                <p>₱3,500</p>
-
-                <button onclick="addToCart('Wooden Chair', 3500)">
-                    🛒 Add to Cart
-                </button>
-
+            <div>
+                <h3>Explore</h3>
+                <a href="index.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="login.html">My Account</a>
             </div>
 
-
-            <!-- PRODUCT 3 -->
-            <div class="product">
-
-                <img src="images/table.jpg" alt="Coffee Table">
-
-                <h3>Coffee Table</h3>
-
-                <p>₱5,000</p>
-
-                <button onclick="addToCart('Coffee Table', 5000)">
-                    🛒 Add to Cart
-                </button>
-
+            <div id="contact">
+                <h3>Contact Us</h3>
+                <p>Phone: 09XX XXX XXXX</p>
+                <p>Email: youremail@example.com</p>
+                <p>Address: Your Street, City</p>
+                <p>Hours: Mon to Sat, 9AM to 6PM</p>
             </div>
 
         </div>
 
-    </section>
-
-
-    <!-- FOOTER -->
-    <footer>
-
-        <p>© 2026 LIVORA Furniture Store. All Rights Reserved.</p>
-
+        <p class="copyright">
+            © 2026 LIVORA Furniture Store. All Rights Reserved.
+        </p>
     </footer>
 
-
-    <!-- JAVASCRIPT -->
     <script src="js/script.js"></script>
 
 </body>
-
 </html>

@@ -1,142 +1,294 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>LIVORA | Furniture Store</title>
-
     <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
 
-    <!-- NAVIGATION BAR -->
+    <!-- HEADER -->
     <header>
-
-        <h1 class="logo">LIVORA</h1>
+        <div class="brand-logo">
+            <a href="index.html">
+                <img src="images/livora-logo.png" alt="LIVORA Logo">
+            </a>
+            <h1>LIVORA</h1>
+        </div>
 
         <nav>
             <a href="index.html">Home</a>
-            <a href="about.html">About</a>
             <a href="products.html">Products</a>
+            <a href="about.html">About</a>
             <a href="contact.html">Contact</a>
-            <a href="login.html">Sign In</a>
+            <a href="login.html" class="signin-btn" id="navAccount">Sign In</a>
         </nav>
-
     </header>
 
-
-    <!-- HERO SECTION -->
+    <!-- HERO SLIDER -->
     <section class="hero" id="hero">
-
-        <!-- SLIDER IMAGES -->
         <div class="hero-slides">
-
-            <div class="hero-slide active"
-                style="background-image: url('images/hero.jpg');">
-            </div>
-
-            <div class="hero-slide"
-                style="background-image: url('images/hero2.jpg');">
-            </div>
-
-            <div class="hero-slide"
-                style="background-image: url('images/hero3.jpg');">
-            </div>
-
+            <div class="hero-slide" style="background-image: url('images/hero.jpg');"></div>
+            <div class="hero-slide" style="background-image: url('images/hero2.jpg');"></div>
+            <div class="hero-slide" style="background-image: url('images/hero3.jpg');"></div>
         </div>
 
-
-        <!-- HERO TEXT -->
         <div class="hero-content">
-
+            <p class="home-label">WELCOME TO LIVORA</p>
             <h2>Make Your Space Feel Like Home.</h2>
-
             <p>
-                Discover furniture that brings comfort,
-                beauty, and style into your everyday life.
+                Discover furniture that brings comfort, beauty,
+                and style into your everyday life.
             </p>
+            <a href="products.html" class="shop-btn">Shop Now</a>
+        </div>
 
-            <a href="products.html" class="shop-btn">
-                Shop Now
+        <button class="slider-btn prev" onclick="previousImage()">&#10094;</button>
+        <button class="slider-btn next" onclick="nextImage()">&#10095;</button>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="home-intro">
+        <p class="home-label">THE LIVORA EXPERIENCE</p>
+        <h2>Furniture That Makes a House a Home.</h2>
+        <p>
+            Your home should be a reflection of your lifestyle.
+            Explore furniture designed to bring together comfort,
+            functionality, and timeless style.
+        </p>
+    </section>
+
+    <!-- SHOP BY CATEGORY -->
+    <section class="home-categories">
+        <div class="home-section-heading">
+            <div>
+                <p class="home-label">FIND YOUR STYLE</p>
+                <h2>Shop by Category</h2>
+                <p>Discover furniture for every corner of your home.</p>
+            </div>
+            <a href="products.html" class="text-link">View All Products →</a>
+        </div>
+
+        <div class="category-container">
+
+            <a href="products.html" class="home-category-card">
+                <img src="images/living-room/haven-sofa.png" alt="Living Room Furniture">
+                <div class="category-overlay">
+                    <h3>Living Room</h3>
+                    <span>Explore Collection →</span>
+                </div>
+            </a>
+
+            <a href="products.html" class="home-category-card">
+                <img src="images/dining-room/alder-dining-table.png" alt="Dining Room Furniture">
+                <div class="category-overlay">
+                    <h3>Dining Room</h3>
+                    <span>Explore Collection →</span>
+                </div>
+            </a>
+
+            <a href="products.html" class="home-category-card">
+                <img src="images/bedroom/serenity-bed.png" alt="Bedroom Furniture">
+                <div class="category-overlay">
+                    <h3>Bedroom</h3>
+                    <span>Explore Collection →</span>
+                </div>
+            </a>
+
+            <a href="products.html" class="home-category-card">
+                <img src="images/office-room/axis-desk.png" alt="Office Room Furniture">
+                <div class="category-overlay">
+                    <h3>Office Room</h3>
+                    <span>Explore Collection →</span>
+                </div>
             </a>
 
         </div>
-
-
-        <!-- SLIDER BUTTONS -->
-        <button class="slider-btn prev" onclick="previousImage()">
-            &#10094;
-        </button>
-
-        <button class="slider-btn next" onclick="nextImage()">
-            &#10095;
-        </button>
-
     </section>
 
-
     <!-- FEATURED PRODUCTS -->
-    <section class="featured">
+    <section class="home-featured">
+        <div class="home-section-heading">
+            <div>
+                <p class="home-label">OUR SELECTION</p>
+                <h2>Featured Collection</h2>
+                <p>Take a look at some of our furniture favorites.</p>
+            </div>
+            <a href="products.html" class="text-link">Explore All →</a>
+        </div>
 
-        <h2>Featured Collection</h2>
+        <div class="home-product-container">
 
-        <p>Explore our selected furniture pieces.</p>
-
-
-        <div class="product-container">
-
-            <div class="product">
-
-                <img src="images/sofa.jpg" alt="Modern Sofa">
-
-                <h3>Modern Sofa</h3>
-
-                <p>₱12,500</p>
-
+            <div class="home-product-card">
+                <a href="products.html">
+                    <img src="images/living-room/haven-sofa.png" alt="Haven Sofa">
+                </a>
+                <div class="home-product-info">
+                    <p>Living Room</p>
+                    <h3>LIVORA Haven Sofa</h3>
+                    <span>₱18,500</span>
+                </div>
             </div>
 
-
-            <div class="product">
-
-                <img src="images/chair.jpg" alt="Wooden Chair">
-
-                <h3>Wooden Chair</h3>
-
-                <p>₱3,500</p>
-
+            <div class="home-product-card">
+                <a href="products.html">
+                    <img src="images/dining-room/alder-dining-table.png" alt="Alder Dining Table">
+                </a>
+                <div class="home-product-info">
+                    <p>Dining Room</p>
+                    <h3>LIVORA Alder Dining Table</h3>
+                    <span>₱16,500</span>
+                </div>
             </div>
 
+            <div class="home-product-card">
+                <a href="products.html">
+                    <img src="images/bedroom/serenity-bed.png" alt="Serenity Queen Bed">
+                </a>
+                <div class="home-product-info">
+                    <p>Bedroom</p>
+                    <h3>LIVORA Serenity Queen Bed</h3>
+                    <span>₱21,500</span>
+                </div>
+            </div>
 
-            <div class="product">
-
-                <img src="images/table.jpg" alt="Coffee Table">
-
-                <h3>Coffee Table</h3>
-
-                <p>₱5,000</p>
-
+            <div class="home-product-card">
+                <a href="products.html">
+                    <img src="images/office-room/axis-desk.png" alt="Axis Office Desk">
+                </a>
+                <div class="home-product-info">
+                    <p>Office Room</p>
+                    <h3>LIVORA Axis Office Desk</h3>
+                    <span>₱8,500</span>
+                </div>
             </div>
 
         </div>
 
+        <div class="home-featured-button">
+            <a href="products.html">View Full Collection</a>
+        </div>
     </section>
 
+    <!-- ABOUT LIVORA -->
+    <section class="home-about">
+        <div class="home-about-image">
+            <img src="images/hero3.jpg" alt="LIVORA Home Furniture">
+        </div>
+
+        <div class="home-about-content">
+            <p class="home-label">A LITTLE ABOUT US</p>
+            <h2>Designed for Living. Made for Home.</h2>
+
+            <p>
+                At LIVORA, we believe that the right furniture can
+                transform an ordinary space into something special.
+                We bring together pieces that inspire comfort,
+                create beautiful surroundings, and make everyday
+                living more enjoyable.
+            </p>
+
+            <a href="about.html" class="home-outline-button">Discover Our Story</a>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE LIVORA -->
+    <section class="home-benefits">
+        <div class="home-benefits-heading">
+            <p class="home-label">WHY LIVORA</p>
+            <h2>More Than Just Furniture.</h2>
+            <p>Thoughtful choices for the spaces that matter most.</p>
+        </div>
+
+        <div class="benefit-container">
+
+            <div class="benefit-card">
+                <div class="benefit-icon">✦</div>
+                <h3>Comfort in Every Space</h3>
+                <p>
+                    Explore furniture selections that help make
+                    your home feel welcoming and comfortable.
+                </p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">◇</div>
+                <h3>Style That Lasts</h3>
+                <p>
+                    Find furniture with simple and elegant designs
+                    that complement different interiors.
+                </p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">⌂</div>
+                <h3>For Every Room</h3>
+                <p>
+                    From living spaces to bedrooms and offices,
+                    discover pieces for different needs.
+                </p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">♡</div>
+                <h3>Made for Everyday Living</h3>
+                <p>
+                    Discover practical furniture selections
+                    for your everyday activities.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- INSPIRATION BANNER -->
+    <section class="home-inspiration">
+        <div class="inspiration-content">
+            <p class="home-label">CREATE YOUR SPACE</p>
+            <h2>Your Space. Your Story.</h2>
+            <p>
+                Bring your ideas to life with furniture that
+                reflects your personality and the way you live.
+            </p>
+            <a href="products.html" class="shop-btn">Find Your Furniture</a>
+        </div>
+    </section>
 
     <!-- FOOTER -->
     <footer>
+        <div class="footer-grid">
+            <div id="about">
+                <h3>About LIVORA</h3>
+                <p>
+                    Comfort and style for every home.<br>
+                    Quality furniture for every room.<br>
+                    Made for the way you live.
+                </p>
+            </div>
 
-        <p>© 2026 LIVORA Furniture Store. All Rights Reserved.</p>
+            <div>
+                <h3>Explore</h3>
+                <a href="index.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="about.html">About</a>
+                <a href="login.html">My Account</a>
+            </div>
 
+            <div id="contact">
+                <h3>Contact Us</h3>
+                <p>Phone: 09XX XXX XXXX</p>
+                <p>Email: youremail@example.com</p>
+                <p>Address: Your Street, City</p>
+                <p>Hours: Mon to Sat, 9AM to 6PM</p>
+            </div>
+        </div>
+
+        <p class="copyright">
+            © 2026 LIVORA Furniture Store. All Rights Reserved.
+        </p>
     </footer>
 
-
-    <!-- JAVASCRIPT -->
     <script src="js/script.js"></script>
-
 </body>
-
 </html>
