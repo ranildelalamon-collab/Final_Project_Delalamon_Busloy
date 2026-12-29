@@ -21,12 +21,25 @@
             <h1>LIVORA</h1>
         </div>
 
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="products.html">Products</a>
-            <a href="about.html">About</a>
-            <a href="contact.html">Contact</a>
-            <a href="login.html" class="signin-btn" id="navAccount">Sign In</a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <div class="nav-main">
+                <a href="index.html" class="nav-home">Home</a>
+                <a href="products.html">Products</a>
+                <a href="collection.html">Collection</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <a href="login.html" class="signin-btn" id="navAccount">Log In</a>
+                <a href="cart.html" class="cart-link" aria-label="Shopping cart">
+                    <svg class="cart-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L21 8H6" />
+                        <circle cx="10" cy="20" r="1.35" />
+                        <circle cx="18" cy="20" r="1.35" />
+                    </svg>
+                    <span id="cartCount" class="cart-count" aria-live="polite" aria-atomic="true" style="display:none;"></span>
+                </a>
+            </div>
         </nav>
     </header>
 
@@ -74,7 +87,7 @@
                 <div class="contact-icon">⌖</div>
                 <div>
                     <h3>Store Location</h3>
-                    <p>Arayko, Davao City, Philippines</p>
+                    <p>Arayko, City, Philippines</p>
                 </div>
             </div>
 
@@ -221,7 +234,7 @@
                 <a href="index.html">Home</a>
                 <a href="products.html">Products</a>
                 <a href="about.html">About</a>
-                <a href="login.html">My Account</a>
+                <a href="login.html">Log In</a>
             </div>
 
             <div>

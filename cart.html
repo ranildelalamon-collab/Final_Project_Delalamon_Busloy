@@ -5,36 +5,62 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LIVORA | Shopping Cart</title>
     <link rel="stylesheet" href="css/style.css">
+    <style>
+        .cart-page{max-width:1320px;margin:34px auto 54px;padding:0 clamp(18px,4vw,48px)}
+        .cart-heading{margin-bottom:22px}.cart-heading h1{font:600 30px Georgia,serif;margin-bottom:6px}.cart-heading p{color:#806e60;font-size:14px}
+        .cart-layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(270px,.8fr);gap:22px;align-items:start}
+        .cart-table-wrap,.cart-summary{background:#fff;border:1px solid #eee5dc;border-radius:8px;overflow:hidden}
+        .cart-table{width:100%;border-collapse:collapse;text-align:left}.cart-table th{background:#f4efe9;color:#6f5947;font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:14px 16px}.cart-table td{padding:16px;border-bottom:1px solid #eee8e1;vertical-align:middle;font-size:14px}.cart-table tr:last-child td{border-bottom:0}
+        .cart-product{display:flex;align-items:center;gap:13px;min-width:220px}.cart-product img{width:76px;height:68px;object-fit:contain;background:#f8f5f0;border-radius:5px}.cart-product strong{display:block;color:#352a24;font-size:13px;line-height:1.45}.cart-product small{display:block;color:#89796c;margin-top:4px}
+        .cart-money{white-space:nowrap;font-weight:600;color:#49392e}.quantity-control{display:flex;align-items:center;gap:9px}.quantity-control button{width:27px;height:27px;border:1px solid #cdbba9;background:#fff;color:#49392e;border-radius:3px;cursor:pointer}.remove-item{border:0;background:none;color:#a34b3e;cursor:pointer;font-size:12px;margin-top:7px}
+        .cart-summary{padding:22px;position:sticky;top:88px}.cart-summary h2{font:600 22px Georgia,serif;margin-bottom:17px}.summary-row{display:flex;justify-content:space-between;gap:12px;margin:13px 0;color:#75685e;font-size:13px}.summary-total{border-top:1px solid #eee5dc;padding-top:16px;margin-top:18px;color:#352a24;font-size:17px;font-weight:700}.summary-note{font-size:11px;color:#8b8077;line-height:1.5;margin-top:12px}.checkout-btn,.continue-shopping-btn{display:block;text-align:center;text-decoration:none;padding:13px 16px;border-radius:3px;font-size:13px;font-weight:600}.checkout-btn{background:#352a24;color:white;margin-top:18px}.checkout-btn:hover{background:#80654f}.continue-shopping-btn{color:#80654f;border:1px solid #d9cbbc;margin-top:10px}.empty-cart{text-align:center;background:#fff;border:1px solid #eee5dc;border-radius:8px;padding:48px 20px}.empty-cart h2{font:600 24px Georgia,serif;margin-bottom:9px}.empty-cart p{color:#806e60;margin-bottom:18px}.empty-cart a{display:inline-block;background:#352a24;color:#fff;text-decoration:none;padding:12px 22px}
+        @media(max-width:850px){.cart-layout{grid-template-columns:1fr}.cart-summary{position:static}.cart-table th:nth-child(2),.cart-table td:nth-child(2){display:none}}
+        @media(max-width:560px){.cart-page{margin:25px auto 40px}.cart-heading h1{font-size:26px}.cart-table th{padding:11px 8px;font-size:10px}.cart-table td{padding:12px 8px}.cart-product{min-width:0;gap:8px}.cart-product img{width:55px;height:55px}.cart-product strong{font-size:12px}.cart-table th:last-child,.cart-table td:last-child{display:none}}
+    </style>
 </head>
 <body>
-
-    <header>
-        <h1 class="logo">LIVORA</h1>
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="index.html#about">About</a>
-            <a href="products.html">Products</a>
-            <a href="index.html#contact">Contact</a>
-            <a href="cart.html">Cart</a>
-            <a href="login.html" class="signin-btn">Sign In</a>
+<header>
+    <div class="brand-logo"><a href="index.html"><img src="images/livora-logo.png" alt="LIVORA Logo"></a><h1>LIVORA</h1></div>
+    <nav class="site-nav" aria-label="Main navigation">
+            <div class="nav-main">
+                <a href="index.html" class="nav-home">Home</a>
+                <a href="products.html">Products</a>
+                <a href="collection.html">Collection</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <a href="login.html" class="signin-btn" id="navAccount">Log In</a>
+                <a href="cart.html" class="cart-link" aria-label="Shopping cart">
+                    <svg class="cart-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L21 8H6" />
+                        <circle cx="10" cy="20" r="1.35" />
+                        <circle cx="18" cy="20" r="1.35" />
+                    </svg>
+                    <span id="cartCount" class="cart-count" aria-live="polite" aria-atomic="true" style="display:none;"></span>
+                </a>
+            </div>
         </nav>
-    </header>
-
-    <section class="featured">
-        <h2>Shopping Cart</h2>
-        <p>Your selected furniture will appear here.</p>
-
-        <div id="cart-items"></div>
-        <h3 id="cart-total">Total: ₱0</h3>
-        <br>
-
-        <a href="products.html" class="shop-btn">Continue Shopping</a>
-    </section>
-
-    <footer>
-        <p>© 2026 LIVORA Furniture Store. All Rights Reserved.</p>
-    </footer>
-
-    <script src="js/script.js"></script>
+</header>
+<main class="cart-page">
+    <div class="cart-heading"><h1>Your Shopping Cart</h1><p>Review your furniture selections before continuing to checkout.</p></div>
+    <div id="cartContent"></div>
+</main>
+<footer><div class="footer-grid"><div><h3>About LIVORA</h3><p>Comfort and style for every home.<br>Thoughtful furniture for everyday living.</p></div><div><h3>Explore</h3><a href="index.html">Home</a><a href="products.html">Products</a><a href="about.html">About</a><a href="login.html">Log In</a></div><div><h3>Contact Us</h3><p>Email: wow@gmail.com</p><p>Hours: Mon - Sat, 9AM - 6PM</p></div></div><p class="copyright">© 2026 LIVORA Furniture Store. All Rights Reserved.</p></footer>
+<script src="js/script.js"></script>
+<script>
+function getPageCart(){return JSON.parse(localStorage.getItem('cart'))||[];}
+function peso(value){return '₱'+Number(value||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function renderCartPage(){
+ const cart=getPageCart(), target=document.getElementById('cartContent');
+ if(!cart.length){target.innerHTML='<div class="empty-cart"><h2>Your cart is empty</h2><p>You have not added any furniture yet.</p><a href="products.html">Explore Products</a></div>';return;}
+ let subtotal=0;
+ const rows=cart.map((item,index)=>{const qty=Math.max(1,Number(item.quantity)||1), price=Number(item.price)||0, total=price*qty;subtotal+=total;return `<tr><td><div class="cart-product"><img src="${item.image||'images/livora-logo.png'}" alt="${item.name}" onerror="this.src='images/livora-logo.png'"><div><strong>${item.name}</strong><small>${item.category||'LIVORA Furniture'}</small></div></div></td><td class="cart-money">${peso(price)}</td><td><div class="quantity-control"><button type="button" aria-label="Decrease quantity" onclick="changeCartQuantity(${index},-1)">−</button><span>${qty}</span><button type="button" aria-label="Increase quantity" onclick="changeCartQuantity(${index},1)">+</button></div><button class="remove-item" type="button" onclick="removeCartItem(${index})">Remove</button></td><td class="cart-money">${peso(total)}</td></tr>`;}).join('');
+ target.innerHTML=`<div class="cart-layout"><div class="cart-table-wrap"><table class="cart-table"><thead><tr><th>Product</th><th>Price</th><th>Quantity</th><th>Subtotal</th></tr></thead><tbody>${rows}</tbody></table></div><aside class="cart-summary"><h2>Order Summary</h2><div class="summary-row"><span>Items (${cart.reduce((n,p)=>n+(Number(p.quantity)||1),0)})</span><span>${peso(subtotal)}</span></div><div class="summary-row"><span>Delivery</span><span>Confirmed after order</span></div><div class="summary-row summary-total"><span>Subtotal</span><span>${peso(subtotal)}</span></div><p class="summary-note">Delivery cost and availability will be confirmed with you before the order is finalized.</p><a class="checkout-btn" href="checkout.html">Continue to Checkout</a><a class="continue-shopping-btn" href="products.html">Continue Shopping</a></aside></div>`;
+}
+function changeCartQuantity(index,change){const cart=getPageCart();if(!cart[index])return;cart[index].quantity=(Number(cart[index].quantity)||1)+change;if(cart[index].quantity<1)cart.splice(index,1);localStorage.setItem('cart',JSON.stringify(cart));renderCartPage();if(typeof updateCartCount==='function')updateCartCount();}
+function removeCartItem(index){const cart=getPageCart();cart.splice(index,1);localStorage.setItem('cart',JSON.stringify(cart));renderCartPage();if(typeof updateCartCount==='function')updateCartCount();}
+renderCartPage();
+</script>
 </body>
 </html>

@@ -1,120 +1,303 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>LIVORA | My Account</title>
+
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
-   <header>
+    <!-- HEADER -->
+    <header>
 
-    <div class="brand-logo">
-        <a href="index.html">
-            <img src="images/livora-logo.png" alt="LIVORA Logo">
-        </a>
+        <div class="brand-logo">
+            <a href="index.html">
+                <img src="images/livora-logo.png" alt="LIVORA Logo">
+            </a>
 
-        <h1>LIVORA</h1>
-    </div>
+            <h1>LIVORA</h1>
+        </div>
 
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="products.html">Products</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
-        <a href="login.html" class="signin-btn" id="navAccount">Sign In</a>
-    </nav>
+        <nav class="site-nav" aria-label="Main navigation">
+            <div class="nav-main">
+                <a href="index.html" class="nav-home">Home</a>
+                <a href="products.html">Products</a>
+                <a href="collection.html">Collection</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <a href="login.html" class="signin-btn" id="navAccount">Log In</a>
+                <a href="cart.html" class="cart-link" aria-label="Shopping cart">
+                    <svg class="cart-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L21 8H6" />
+                        <circle cx="10" cy="20" r="1.35" />
+                        <circle cx="18" cy="20" r="1.35" />
+                    </svg>
+                    <span id="cartCount" class="cart-count" aria-live="polite" aria-atomic="true" style="display:none;"></span>
+                </a>
+            </div>
+        </nav>
 
-</header>
+    </header>
+
+
+    <!-- ACCOUNT SECTION -->
     <section class="account-section">
+
         <div class="account-card">
 
+            <!-- LEFT IMAGE PANEL -->
             <div class="account-photo">
-                <h2>LIVORA</h2>
-                <p>Make your space feel like home.</p>
+
+                <div class="account-photo-content">
+
+                    <p class="account-eyebrow">THE ART OF LIVING</p>
+
+                    <h2>A home that feels like you.</h2>
+
+                    <p class="account-photo-description">
+                        Discover furniture that brings comfort,
+                        beauty, and personality into every corner
+                        of your home.
+                    </p>
+
+                    <div class="account-photo-line"></div>
+
+                    <p class="account-photo-bottom">
+                        LIVORA · FURNITURE FOR EVERY SPACE
+                    </p>
+
+                </div>
+
             </div>
 
+
+            <!-- RIGHT ACCOUNT PANEL -->
             <div class="account-box">
-                <h2>Welcome to LIVORA</h2>
-                <p class="account-subtitle">Your comfort begins here.</p>
 
+                <div class="account-brand-mark">
+                    <span>WELCOME TO LIVORA</span>
+                </div>
+
+                <h2>Welcome Back.</h2>
+
+                <p class="account-subtitle">
+                    Your comfort begins here.
+                </p>
+
+
+                <!-- SIGN IN FORM -->
                 <div id="signInForm">
+
                     <h3>Sign In</h3>
+
+                    <p class="account-form-description">
+                        Sign in to access your account and continue
+                        exploring our furniture collection.
+                    </p>
+
                     <form id="loginForm">
+
                         <label>Email Address</label>
-                        <input type="email" id="loginEmail" placeholder="Enter your email" required>
+
+                        <input
+                            type="email"
+                            id="loginEmail"
+                            placeholder="Enter your email"
+                            required
+                        >
+
                         <label>Password</label>
-                        <input type="password" id="loginPassword" placeholder="Enter your password" required>
-                        <button type="submit">Sign In</button>
+
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            placeholder="Enter your password"
+                            required
+                        >
+
+                        <button type="submit">
+                            SIGN IN
+                        </button>
+
                     </form>
+
                     <p id="loginMessage"></p>
-                    <p class="switch-form">Don't have an account?
-                        <a href="#" onclick="showCreateAccount()">Create Account</a></p>
+
+                    <p class="switch-form">
+                        Don't have an account?
+                        <a href="#" onclick="showCreateAccount(); return false;">
+                            Create Account
+                        </a>
+                    </p>
+
                 </div>
 
+
+                <!-- CREATE ACCOUNT FORM -->
                 <div id="createAccountForm" style="display: none;">
+
                     <h3>Create Account</h3>
+
+                    <p class="account-form-description">
+                        Join LIVORA and discover furniture
+                        designed for your everyday living.
+                    </p>
+
                     <form id="registerForm">
+
                         <label>Full Name</label>
-                        <input type="text" id="registerName" placeholder="Enter your full name" required>
+
+                        <input
+                            type="text"
+                            id="registerName"
+                            placeholder="Enter your full name"
+                            required
+                        >
+
                         <label>Email Address</label>
-                        <input type="email" id="registerEmail" placeholder="Enter your email" required>
+
+                        <input
+                            type="email"
+                            id="registerEmail"
+                            placeholder="Enter your email"
+                            required
+                        >
+
                         <label>Password</label>
-                        <input type="password" id="registerPassword" placeholder="Create a password" minlength="6" required>
+
+                        <input
+                            type="password"
+                            id="registerPassword"
+                            placeholder="Create a password"
+                            minlength="6"
+                            required
+                        >
+
                         <label>Confirm Password</label>
-                        <input type="password" id="confirmPassword" placeholder="Confirm your password" minlength="6" required>
-                        <button type="submit">Create Account</button>
+
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            placeholder="Confirm your password"
+                            minlength="6"
+                            required
+                        >
+
+                        <button type="submit">
+                            CREATE ACCOUNT
+                        </button>
+
                     </form>
+
                     <p id="registerMessage"></p>
-                    <p class="switch-form">Already have an account?
-                        <a href="#" onclick="showSignIn()">Sign In</a></p>
+
+                    <p class="switch-form">
+                        Already have an account?
+                        <a href="#" onclick="showSignIn(); return false;">
+                            Sign In
+                        </a>
+                    </p>
+
                 </div>
 
+
+                <!-- USER DASHBOARD -->
                 <div id="userAccount" style="display: none;">
+
                     <h3>My Dashboard</h3>
-                    <p id="userName"></p>
-                    <p id="userEmail"></p>
-                    <div class="dashboard-cart">
-                        <h4>My Cart</h4>
-                        <div id="cart-items"></div>
-                        <p id="cart-total">Total: ₱0</p>
+
+                    <p class="account-form-description">
+                        Welcome to your LIVORA account.
+                    </p>
+
+                    <div class="account-user-details">
+                        <p id="userName"></p>
+                        <p id="userEmail"></p>
                     </div>
-                    <a href="products.html" class="shop-btn">Continue Shopping</a>
-                    <button type="button" onclick="signOut()">Sign Out</button>
+
+                    <div class="dashboard-cart">
+
+                        <h4>My Cart</h4>
+
+                        <div id="cart-items"></div>
+
+                        <p id="cart-total">Total: ₱0</p>
+
+                    </div>
+
+                    <a href="products.html" class="shop-btn">
+                        Continue Shopping
+                    </a>
+
+                    <button type="button" onclick="signOut()">
+                        SIGN OUT
+                    </button>
+
                 </div>
+
+
+                <p class="account-bottom-note">
+                    COMFORT · STYLE · LIVORA
+                </p>
+
             </div>
 
         </div>
+
     </section>
 
+
+    <!-- FOOTER -->
     <footer>
+
         <div class="footer-grid">
+
             <div id="about">
                 <h3>About LIVORA</h3>
+
                 <p>
                     Comfort and style for every home.<br>
                     Quality furniture for every room.<br>
                     Made for the way you live.
                 </p>
             </div>
+
             <div>
                 <h3>Explore</h3>
+
                 <a href="index.html">Home</a>
                 <a href="products.html">Products</a>
-                <a href="login.html">My Account</a>
+                <a href="collection.html">Collection</a>
+                <a href="login.html">Log In</a>
             </div>
+
             <div id="contact">
                 <h3>Contact Us</h3>
+
                 <p>Phone: 09XX XXX XXXX</p>
                 <p>Email: youremail@example.com</p>
                 <p>Address: Your Street, City</p>
                 <p>Hours: Mon to Sat, 9AM to 6PM</p>
             </div>
+
         </div>
-        <p class="copyright">© 2026 LIVORA Furniture Store. All Rights Reserved.</p>
+
+        <p class="copyright">
+            © 2026 LIVORA Furniture Store. All Rights Reserved.
+        </p>
+
     </footer>
 
+
     <script src="js/script.js"></script>
+
 </body>
 </html>

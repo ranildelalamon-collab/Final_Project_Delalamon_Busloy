@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LIVORA | The Collection</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+
+        <div class="brand-logo">
+            <a href="index.html">
+                <img src="images/livora-logo.png" alt="LIVORA Logo">
+            </a>
+            <h1>LIVORA</h1>
+        </div>
+
+        <nav class="site-nav" aria-label="Main navigation">
+            <div class="nav-main">
+                <a href="index.html" class="nav-home">Home</a>
+                <a href="products.html">Products</a>
+                <a href="collection.html">Collection</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <a href="login.html" class="signin-btn" id="navAccount">Log In</a>
+                <a href="cart.html" class="cart-link" aria-label="Shopping cart">
+                    <svg class="cart-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L21 8H6" />
+                        <circle cx="10" cy="20" r="1.35" />
+                        <circle cx="18" cy="20" r="1.35" />
+                    </svg>
+                    <span id="cartCount" class="cart-count" aria-live="polite" aria-atomic="true" style="display:none;"></span>
+                </a>
+            </div>
+        </nav>
+
+    </header>
+
+
+    <!-- PAGE INTRODUCTION -->
+    <section class="collection-hero">
+
+        <p class="collection-label">DISCOVER LIVORA</p>
+
+        <h2>The LIVORA Collection</h2>
+
+        <p>
+            Explore thoughtfully selected furniture designed to bring
+            comfort, style, and functionality into every space.
+        </p>
+
+    </section>
+
+
+    <!-- VIDEO SHOWCASE -->
+    <section class="collection-showcase">
+
+        <div class="collection-video">
+
+            <video controls preload="metadata" poster="images/hero3.jpg">
+                <source src="images/videos/livora-furniture-showcase.mp4" type="video/mp4">
+                Your browser does not support HTML video.
+            </video>
+
+        </div>
+
+        <div class="collection-video-text">
+
+            <p class="collection-label">A CLOSER LOOK</p>
+
+            <h2>Designed for Every Space.</h2>
+
+            <p>
+                Every room tells a story. Discover furniture pieces
+                that bring together thoughtful design, everyday
+                comfort, and timeless style.
+            </p>
+
+            <a href="products.html" class="collection-button">
+                Explore Products
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- COLLECTION TABLE -->
+    <section class="collection-table-section">
+
+        <div class="collection-table-heading">
+
+            <p class="collection-label">OUR FURNITURE SELECTION</p>
+
+            <h2>Explore Our Collection</h2>
+
+            <p>
+                Browse our furniture selection and find pieces
+                for every corner of your home.
+            </p>
+
+        </div>
+
+
+        <!-- SEARCH AND CATEGORY FILTER -->
+        <div class="collection-controls">
+
+            <input
+                type="text"
+                id="collectionSearch"
+                placeholder="Search furniture..."
+            >
+
+            <select id="collectionCategory">
+
+                <option value="All">All Categories</option>
+                <option value="Living Room">Living Room</option>
+                <option value="Dining Room">Dining Room</option>
+                <option value="Bedroom">Bedroom</option>
+                <option value="Office Room">Office Room</option>
+
+            </select>
+
+        </div>
+
+
+        <p class="collection-count" id="collectionCount">
+            Showing 24 products
+        </p>
+
+
+        <!-- FURNITURE TABLE -->
+        <div class="collection-table-wrapper">
+
+            <table class="collection-table">
+
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Product Name</th>
+                        <th>Category</th>
+                        <th>Description</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="collectionTableBody">
+                </tbody>
+
+            </table>
+
+            <p class="collection-empty" id="collectionEmpty">
+                No furniture found.
+            </p>
+
+        </div>
+
+        <p class="collection-note">
+            Click any product row to view it in our Products page.
+        </p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="footer-grid">
+
+            <div>
+                <h2>LIVORA</h2>
+                <p>
+                    Thoughtfully selected furniture for
+                    comfortable and beautiful spaces.
+                </p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="collection.html">Collection</a>
+                <a href="about.html">About</a>
+            </div>
+
+            <div>
+                <h3>Contact</h3>
+                <p>Email: livora@example.com</p>
+                <p>Philippines</p>
+            </div>
+
+        </div>
+
+        <p class="footer-bottom">
+            © 2026 LIVORA. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <script src="js/script.js"></script>
+   <script src="js/collection.js"></script>
+</body>
+</html>
+
+</body>
+</html>
