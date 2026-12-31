@@ -4735,3 +4735,45 @@ nav a.cart-link:hover {
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2380654f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:right 13px center;background-size:14px;
 }
+
+
+/* LIVORA WISHLIST FEATURE */
+.nav-actions { gap: 15px; }
+.wishlist-link { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 39px; color: var(--livora-ink, #352a24); text-decoration: none; transition: color .2s ease; }
+.wishlist-link:hover, .wishlist-link.active { color: var(--livora-clay, #a47b58); }
+.wishlist-icon { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.wishlist-count { position: absolute; top: -3px; right: -5px; min-width: 17px; height: 17px; padding: 0 4px; display: inline-flex; align-items: center; justify-content: center; border-radius: 20px; background: var(--livora-clay, #a47b58); color: white; font-size: 10px; font-weight: 700; }
+.product-wishlist-button { position: absolute; z-index: 3; top: 12px; right: 12px; width: 38px; height: 38px; border: 1px solid rgba(75,57,43,.16); border-radius: 50%; background: rgba(255,255,255,.94); color: #594438; font-size: 25px; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: .2s ease; }
+.product-wishlist-button:hover, .product-wishlist-button.is-saved { color: #a34b4b; border-color: #d9b7b1; background: #fff8f6; }
+.catalog-image { position: relative; }
+.details-wishlist-button { position: static; margin: 0 0 14px; vertical-align: middle; }
+.home-product-info { position: relative; }
+.home-wishlist-button { top: -52px; right: 12px; }
+.wishlist-page { max-width: 1240px; margin: 48px auto 70px; padding: 0 clamp(18px,4vw,48px); min-height: 48vh; }
+.wishlist-heading { margin-bottom: 28px; text-align: center; }
+.wishlist-eyebrow { color: var(--livora-clay,#a47b58); font-size: 10px; letter-spacing: 3px; font-weight: 700; }
+.wishlist-heading h1 { margin: 8px 0; color: var(--livora-ink,#352a24); font: 600 34px Georgia,serif; }
+.wishlist-heading > p:last-child { color: #806e60; font-size: 14px; }
+.wishlist-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(245px,1fr)); gap: 22px; }
+.wishlist-card { overflow: hidden; background: #fff; border: 1px solid #eee5dc; border-radius: 7px; }
+.wishlist-card-image { display: block; height: 220px; padding: 12px; background: #f8f5f0; }
+.wishlist-card-image img { width: 100%; height: 100%; object-fit: contain; }
+.wishlist-card-info { padding: 17px; }
+.wishlist-card-info > p { margin: 0 0 7px; color: #9a8069; font-size: 11px; }
+.wishlist-card-info h3 { min-height: 42px; margin: 0 0 9px; color: #352a24; font: 600 17px Georgia,serif; }
+.wishlist-card-info > strong { color: #6e503b; font-size: 15px; }
+.wishlist-card-actions { display: flex; gap: 9px; margin-top: 16px; }
+.wishlist-card-actions button { min-height: 37px; padding: 0 13px; border-radius: 3px; font-size: 12px; cursor: pointer; }
+.wishlist-add-cart { flex: 1; border: 1px solid #352a24; background: #352a24; color: white; }
+.wishlist-add-cart:hover { background: #80654f; }
+.wishlist-add-cart:disabled { opacity: .5; cursor: not-allowed; }
+.wishlist-remove { border: 1px solid #d9cbbc; background: #fff; color: #80654f; }
+.wishlist-empty { padding: 55px 20px; text-align: center; background: #fff; border: 1px solid #eee5dc; border-radius: 7px; }
+.wishlist-empty-icon { color: #a47b58; font-size: 48px; line-height: 1; }
+.wishlist-empty h2 { margin: 12px 0 8px; color: #352a24; font: 600 24px Georgia,serif; }
+.wishlist-empty p { margin-bottom: 20px; color: #806e60; font-size: 14px; }
+.wishlist-empty a { display: inline-block; padding: 12px 20px; background: #352a24; color: white; text-decoration: none; font-size: 13px; }
+@media(max-width:560px) { .nav-actions { gap: 10px; } nav a.signin-btn { padding: 0 12px; } .wishlist-page { margin-top: 32px; } .wishlist-heading h1 { font-size: 29px; } }
+
+.table-wishlist-button { width: 34px; height: 34px; border: 1px solid #e5d8cc; border-radius: 50%; background: #fff; color: #594438; font-size: 22px; line-height: 1; cursor: pointer; }
+.table-wishlist-button:hover, .table-wishlist-button.is-saved { color: #a34b4b; border-color: #d9b7b1; background: #fff8f6; }

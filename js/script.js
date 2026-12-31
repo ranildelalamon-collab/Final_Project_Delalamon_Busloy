@@ -344,6 +344,7 @@ function displayProducts() {
         alt="${product.name}"
         onerror="this.onerror=null; this.src='images/livora-logo.png';"
     >
+    <button type="button" class="product-wishlist-button" data-wishlist-name="${product.name}" aria-label="Add to wishlist" aria-pressed="false">♡</button>
 </div>
 
             <div class="catalog-info">
@@ -392,8 +393,15 @@ function displayProducts() {
 
         });
 
+        const wishlistButton = card.querySelector(".product-wishlist-button");
+        wishlistButton.addEventListener("click", function(event) {
+            event.stopPropagation();
+            toggleWishlist(product.name);
+        });
+
         container.appendChild(card);
     });
+    updateWishlistButtons();
 
     let count = document.getElementById("productCount");
     let noProducts = document.getElementById("noProducts");
@@ -525,6 +533,7 @@ function displayProductDetails() {
                 <h2>${product.name}</h2>
                 <div class="livora-product-rating"><span>${stars}</span><strong>${rating.toFixed(1)}</strong><small>Customer rating</small></div>
                 <p class="livora-product-price">₱${product.price.toLocaleString("en-PH")}</p>
+                <button type="button" class="product-wishlist-button details-wishlist-button" data-wishlist-name="${product.name}" aria-label="Add to wishlist" aria-pressed="false">♡</button>
                 <div class="livora-product-rule"></div>
                 <h3>Product Description</h3>
                 <p class="livora-product-description">${product.description}</p>
@@ -561,6 +570,13 @@ function displayProductDetails() {
         const quantity = Number(document.getElementById("detailsQuantity").textContent) || 1;
         addToCart(product.name, product.price, quantity);
     });
+
+    const detailsWishlistButton = detailsBox.querySelector(".details-wishlist-button");
+    detailsWishlistButton.addEventListener("click", function(event) {
+        event.stopPropagation();
+        toggleWishlist(product.name);
+    });
+    updateWishlistButtons();
 
     const recommendedViewport = document.getElementById("recommendedViewport");
     const recommendedStep = () => recommendedViewport ? Math.max(240, recommendedViewport.clientWidth * 0.8) : 0;
@@ -813,6 +829,96 @@ function displayCart() {
 
 
 // =====================================
+// WISHLIST FUNCTIONS
+// =====================================
+
+function getWishlistKey() {
+    const user = JSON.parse(localStorage.getItem("loggedInUser") || "null");
+    return user && user.email ? "wishlist_" + user.email.toLowerCase() : "wishlist_guest";
+}
+
+function getWishlist() {
+    try { return JSON.parse(localStorage.getItem(getWishlistKey())) || []; }
+    catch (error) { return []; }
+}
+
+function updateWishlistCount() {
+    const countBox = document.getElementById("wishlistCount");
+    if (!countBox) return;
+    const count = getWishlist().length;
+    countBox.textContent = count;
+    countBox.style.display = count ? "inline-flex" : "none";
+}
+
+function isInWishlist(productName) {
+    return getWishlist().some(item => item.name === productName);
+}
+
+function toggleWishlist(productName) {
+    const user = JSON.parse(localStorage.getItem("loggedInUser") || "null");
+    if (!user) {
+        alert("Please sign in first to add products to your wishlist.");
+        localStorage.setItem("pendingWishlistItem", productName);
+        const returnTo = "wishlist.html";
+        window.location.href = "login.html?return=" + encodeURIComponent(returnTo);
+        return;
+    }
+
+    const product = (typeof products !== "undefined")
+        ? products.find(item => item.name === productName)
+        : null;
+    if (!product) return;
+
+    let wishlist = getWishlist();
+    if (wishlist.some(item => item.name === productName)) {
+        wishlist = wishlist.filter(item => item.name !== productName);
+    } else {
+        wishlist.push({ name: product.name, price: product.price, image: product.image, category: product.category });
+    }
+    localStorage.setItem(getWishlistKey(), JSON.stringify(wishlist));
+    updateWishlistCount();
+    updateWishlistButtons();
+    if (document.getElementById("wishlistItems")) displayWishlistPage();
+}
+
+function updateWishlistButtons() {
+    document.querySelectorAll("[data-wishlist-name]").forEach(button => {
+        const saved = isInWishlist(button.getAttribute("data-wishlist-name"));
+        button.classList.toggle("is-saved", saved);
+        button.setAttribute("aria-pressed", saved ? "true" : "false");
+        button.setAttribute("aria-label", saved ? "Remove from wishlist" : "Add to wishlist");
+        button.innerHTML = saved ? "♥" : "♡";
+    });
+}
+
+function displayWishlistPage() {
+    const container = document.getElementById("wishlistItems");
+    const empty = document.getElementById("wishlistEmpty");
+    if (!container) return;
+    const user = JSON.parse(localStorage.getItem("loggedInUser") || "null");
+    if (!user) {
+        window.location.href = "login.html?return=" + encodeURIComponent("wishlist.html");
+        return;
+    }
+    const wishlist = getWishlist();
+    if (empty) empty.style.display = wishlist.length ? "none" : "block";
+    container.innerHTML = wishlist.map(item => `
+        <article class="wishlist-card">
+            <a class="wishlist-card-image" href="product-details.html?name=${encodeURIComponent(item.name)}"><img src="${item.image}" alt="${item.name}" onerror="this.onerror=null;this.src='images/livora-logo.png';"></a>
+            <div class="wishlist-card-info"><p>${item.category || "LIVORA Furniture"}</p><h3>${item.name}</h3><strong>₱${Number(item.price).toLocaleString("en-PH")}</strong>
+                <div class="wishlist-card-actions"><button type="button" class="wishlist-add-cart" ${item.name === "LIVORA Metro Drawer Cabinet" ? "disabled" : ""} onclick="addToCart('${item.name.replace(/\\/g,'\\\\').replace(/'/g,"\\'")}', ${Number(item.price)}, 1)">Add to Cart</button><button type="button" class="wishlist-remove" onclick="removeFromWishlist('${item.name.replace(/\\/g,'\\\\').replace(/'/g,"\\'")}')">Remove</button></div>
+            </div>
+        </article>`).join("");
+}
+
+function removeFromWishlist(productName) {
+    const wishlist = getWishlist().filter(item => item.name !== productName);
+    localStorage.setItem(getWishlistKey(), JSON.stringify(wishlist));
+    updateWishlistCount();
+    displayWishlistPage();
+}
+
+// =====================================
 // ACCOUNT FUNCTIONS
 // =====================================
 
@@ -987,6 +1093,23 @@ if (loginForm) {
 
             localStorage.setItem("loggedInUser", JSON.stringify(user));
 
+            const returnPage = new URLSearchParams(window.location.search).get("return");
+            const pendingWishlistItem = localStorage.getItem("pendingWishlistItem");
+            if (pendingWishlistItem) {
+                const pendingProduct = products.find(item => item.name === pendingWishlistItem);
+                if (pendingProduct) {
+                    let savedItems = getWishlist();
+                    if (!savedItems.some(item => item.name === pendingProduct.name)) {
+                        savedItems.push({ name: pendingProduct.name, price: pendingProduct.price, image: pendingProduct.image, category: pendingProduct.category });
+                        localStorage.setItem(getWishlistKey(), JSON.stringify(savedItems));
+                    }
+                }
+                localStorage.removeItem("pendingWishlistItem");
+            }
+            if (returnPage === "wishlist.html" || pendingWishlistItem) {
+                window.location.href = "wishlist.html";
+                return;
+            }
             updatePage();
 
         } else {
@@ -1040,3 +1163,11 @@ displayProductDetails();
 displayCart();
 
 updateCartCount();
+
+
+// Initialize wishlist indicators and page content.
+document.addEventListener("DOMContentLoaded", function() {
+    updateWishlistCount();
+    updateWishlistButtons();
+    if (document.getElementById("wishlistItems")) displayWishlistPage();
+});

@@ -82,6 +82,7 @@ function displayCollection() {
                     ${product.status}
                 </span>
             </td>
+            <td><button type="button" class="table-wishlist-button" data-wishlist-name="${product.name}" aria-label="Add to wishlist" aria-pressed="false">♡</button></td>
         `;
 
         // MAKE TABLE ROW CLICKABLE
@@ -90,8 +91,14 @@ function displayCollection() {
                 encodeURIComponent(product.name);
         });
 
+        const wishlistButton = row.querySelector(".table-wishlist-button");
+        wishlistButton.addEventListener("click", function(event) {
+            event.stopPropagation();
+            toggleWishlist(product.name);
+        });
         tableBody.appendChild(row);
     });
+    if (typeof updateWishlistButtons === "function") updateWishlistButtons();
 
     if (count) {
         count.textContent = filteredProducts.length + " products found";
