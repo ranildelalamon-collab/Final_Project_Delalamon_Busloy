@@ -546,6 +546,7 @@ function displayProductDetails() {
                     <button type="button" onclick="changeDetailsQuantity(1)" aria-label="Increase quantity">+</button>
                 </div>
                 <button type="button" class="livora-add-cart" id="detailsAddCart" ${product.available ? '' : 'disabled'}>${product.available ? 'Add to Cart' : 'Currently Unavailable'}</button>
+                <button type="button" class="livora-buy-now" id="detailsBuyNow" ${product.available ? '' : 'disabled'}>Continue to Checkout</button>
                 <a href="products.html" class="livora-continue-shopping">Continue Shopping</a>
             </div>
         </div>
@@ -569,6 +570,22 @@ function displayProductDetails() {
     document.getElementById("detailsAddCart").addEventListener("click", function() {
         const quantity = Number(document.getElementById("detailsQuantity").textContent) || 1;
         addToCart(product.name, product.price, quantity);
+    });
+
+    // Buy only the selected product and go straight to checkout.
+    document.getElementById("detailsBuyNow").addEventListener("click", function() {
+        const quantity = Number(document.getElementById("detailsQuantity").textContent) || 1;
+        const selectedItem = {
+            name: product.name,
+            price: product.price,
+            image: product.image,
+            description: product.description,
+            category: product.category,
+            quantity: quantity
+        };
+        localStorage.setItem("cart", JSON.stringify([selectedItem]));
+        updateCartCount();
+        window.location.href = "checkout.html";
     });
 
     const detailsWishlistButton = detailsBox.querySelector(".details-wishlist-button");

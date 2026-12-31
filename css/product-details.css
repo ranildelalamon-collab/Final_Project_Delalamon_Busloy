@@ -62,3 +62,9 @@
 .livora-recommended-image .availability-badge { position: absolute; top: 12px; left: 12px; }
 @media (max-width: 760px) { .livora-recommended-card { flex-basis: calc((100% - 15px) / 2); } }
 @media (max-width: 480px) { .livora-recommended-card { flex-basis: 85%; display: block; } .livora-recommended-image { height: 200px; } .livora-recommended-info { padding: 14px; } }
+
+
+/* Direct checkout button on the product details page */
+.livora-buy-now { width: 100%; margin-top: 10px; padding: 15px 20px; border: 1px solid #80654f; background: #fff; color: #604a37; font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: .25s; }
+.livora-buy-now:hover { background: #f3eee8; border-color: #5f4836; color: #352a24; }
+.livora-buy-now:disabled { opacity: .65; cursor: not-allowed; }
