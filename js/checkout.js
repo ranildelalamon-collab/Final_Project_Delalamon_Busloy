@@ -10,7 +10,7 @@
  let subtotal=0;
  document.getElementById('checkoutItems').innerHTML=cart.map(item=>{
   const qty=Math.max(1,Number(item.quantity)||1),line=(Number(item.price)||0)*qty;subtotal+=line;
-  return `<div class="checkout-line"><img src="${item.image||'images/livora-logo.png'}" alt=""><div><strong>${item.name}</strong><small>Qty: ${qty}</small></div><span>${money(line)}</span></div>`;
+  return `<div class="checkout-line"><img src="${item.image||'images/livora-logo.png'}" alt=""><div><strong>${item.name}</strong><small>Qty: ${qty}${item.color?' · Color: '+item.color:''}</small></div><span>${money(line)}</span></div>`;
  }).join('');
  document.getElementById('checkoutSubtotal').textContent=money(subtotal);
  document.getElementById('checkoutTotal').textContent=money(subtotal);

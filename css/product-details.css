@@ -68,3 +68,14 @@
 .livora-buy-now { width: 100%; margin-top: 10px; padding: 15px 20px; border: 1px solid #80654f; background: #fff; color: #604a37; font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: .25s; }
 .livora-buy-now:hover { background: #f3eee8; border-color: #5f4836; color: #352a24; }
 .livora-buy-now:disabled { opacity: .65; cursor: not-allowed; }
+
+
+/* Wood finish selection */
+.livora-color-picker { margin: 20px 0 8px; }
+.livora-color-picker h3 { margin: 0 0 12px; color: #514438; font-size: 14px; }
+.livora-color-options { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.livora-color-swatch { width: 35px; height: 35px; padding: 0; border: 3px solid #fff; border-radius: 50%; background: var(--swatch-color); box-shadow: 0 0 0 1px #cfc4b8; cursor: pointer; transition: transform .18s, box-shadow .18s; }
+.livora-color-swatch:hover { transform: scale(1.08); }
+.livora-color-swatch.selected { box-shadow: 0 0 0 2px #80654f; transform: scale(1.08); }
+.livora-color-picker p { margin: 11px 0 0; color: #806e60; font-size: 12px; }
+.livora-color-picker p strong { color: #352a24; }

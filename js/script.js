@@ -483,6 +483,53 @@ if (collectionSearch && productSearch) {
 // PRODUCT DETAILS PAGE
 // =====================================
 
+// Available color choices for each type of LIVORA product.
+// These are finish options for the demo store; product photos stay unchanged.
+const livoraWoodColors = [
+    { name: "Natural Oak", hex: "#C69B68" },
+    { name: "Walnut", hex: "#765039" },
+    { name: "Dark Mahogany", hex: "#4B2922" },
+    { name: "White", hex: "#EEEAE2" },
+    { name: "Black", hex: "#292725" }
+];
+
+const livoraProductColors = {
+    "LIVORA Haven Sofa": [
+        { name: "Warm Beige", hex: "#C8B49D" }, { name: "Stone Gray", hex: "#A6A39D" },
+        { name: "Charcoal", hex: "#444342" }, { name: "Forest Green", hex: "#536457" },
+        { name: "Navy Blue", hex: "#3D4D60" }
+    ],
+    "LIVORA Elise Accent Chair": [
+        { name: "Cream", hex: "#E8DDC8" }, { name: "Taupe", hex: "#A58C75" },
+        { name: "Sage Green", hex: "#89917A" }, { name: "Terracotta", hex: "#B86F50" },
+        { name: "Charcoal", hex: "#444342" }
+    ],
+    "LIVORA Milan Dining Chair": [
+        { name: "Natural Oak", hex: "#C69B68" }, { name: "Walnut", hex: "#765039" },
+        { name: "Black", hex: "#292725" }, { name: "White", hex: "#EEEAE2" },
+        { name: "Gray", hex: "#858585" }
+    ],
+    "LIVORA Loft Bar Stool": [
+        { name: "Natural Oak", hex: "#C69B68" }, { name: "Walnut", hex: "#765039" },
+        { name: "Matte Black", hex: "#292725" }, { name: "White", hex: "#EEEAE2" },
+        { name: "Brass", hex: "#B08D57" }
+    ],
+    "LIVORA Prestige Executive Chair": [
+        { name: "Black", hex: "#292725" }, { name: "Charcoal Gray", hex: "#55565A" },
+        { name: "Beige", hex: "#C8B49D" }, { name: "Navy Blue", hex: "#3D4D60" },
+        { name: "Burgundy", hex: "#713B43" }
+    ],
+    "LIVORA Focus Desk Lamp": [
+        { name: "Matte Black", hex: "#292725" }, { name: "White", hex: "#EEEAE2" },
+        { name: "Brushed Silver", hex: "#AEB3B7" }, { name: "Brass", hex: "#B08D57" },
+        { name: "Sage Green", hex: "#89917A" }
+    ]
+};
+
+function getLivoraProductColors(productName) {
+    return livoraProductColors[productName] || livoraWoodColors;
+}
+
 function displayProductDetails() {
     const detailsBox = document.getElementById("productDetails");
     if (!detailsBox) return;
@@ -539,6 +586,13 @@ function displayProductDetails() {
                 <p class="livora-product-description">${product.description}</p>
                 <p class="livora-product-category-note">Category: ${product.category}</p>
                 <p class="livora-detail-availability ${product.available ? 'is-available' : 'is-unavailable'}">${product.available ? '● Available' : '● Currently unavailable'}</p>
+                <div class="livora-color-picker">
+                    <h3>Choose Color / Finish</h3>
+                    <div class="livora-color-options">
+                        ${getLivoraProductColors(product.name).map((color, index) => `<button type="button" class="livora-color-swatch ${index === 0 ? 'selected' : ''}" data-color="${color.name}" aria-label="${color.name}" title="${color.name}" style="--swatch-color:${color.hex}"></button>`).join('')}
+                    </div>
+                    <p>Selected color: <strong id="selectedProductColor">${getLivoraProductColors(product.name)[0].name}</strong></p>
+                </div>
                 <div class="livora-quantity-row">
                     <span>Quantity</span>
                     <button type="button" onclick="changeDetailsQuantity(-1)" aria-label="Decrease quantity">−</button>
@@ -567,9 +621,22 @@ function displayProductDetails() {
             </div>
         </section>`;
 
+    let selectedColor = getLivoraProductColors(product.name)[0].name;
+
+    document.querySelectorAll(".livora-color-swatch").forEach(function(swatch) {
+        swatch.addEventListener("click", function() {
+            selectedColor = this.dataset.color;
+            document.querySelectorAll(".livora-color-swatch").forEach(function(option) {
+                option.classList.remove("selected");
+            });
+            this.classList.add("selected");
+            document.getElementById("selectedProductColor").textContent = selectedColor;
+        });
+    });
+
     document.getElementById("detailsAddCart").addEventListener("click", function() {
         const quantity = Number(document.getElementById("detailsQuantity").textContent) || 1;
-        addToCart(product.name, product.price, quantity);
+        addToCart(product.name, product.price, quantity, selectedColor);
     });
 
     // Buy only the selected product and go straight to checkout.
@@ -581,6 +648,7 @@ function displayProductDetails() {
             image: product.image,
             description: product.description,
             category: product.category,
+            color: selectedColor,
             quantity: quantity
         };
         localStorage.setItem("cart", JSON.stringify([selectedItem]));
@@ -705,7 +773,7 @@ function updateCartCount() {
 // ADD TO CART
 // =====================================
 
-function addToCart(name, price, quantity) {
+function addToCart(name, price, quantity, color) {
 
     let cart = getCart();
 
@@ -721,7 +789,7 @@ function addToCart(name, price, quantity) {
     let selectedQuantity = Number(quantity) || 1;
 
     let existingProduct = cart.find(function(item) {
-        return item.name === name;
+        return item.name === name && (item.color || "") === (color || "");
     });
 
     if (existingProduct) {
@@ -745,6 +813,8 @@ function addToCart(name, price, quantity) {
             category: selectedProduct
                 ? selectedProduct.category
                 : "",
+
+            color: color || "",
 
             quantity: selectedQuantity
 
