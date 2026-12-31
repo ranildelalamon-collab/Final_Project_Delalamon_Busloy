@@ -18,10 +18,14 @@
 .livora-product-info h3 { margin: 0 0 10px; font-size: 16px; }
 .livora-product-description { color: #74695e; font-size: 14px; line-height: 1.9; }
 .livora-product-category-note { margin: 20px 0; color: #8c8176; font-size: 13px; }
-.livora-quantity-row { display: flex; align-items: center; gap: 15px; margin: 26px 0; color: #514438; font-size: 14px; }
-.livora-quantity-row button { width: 36px; height: 36px; border: 1px solid #d9cbbc; background: white; color: #604a37; font-size: 20px; cursor: pointer; }
+.livora-quantity-row { display: flex; align-items: center; gap: 0; margin: 26px 0; color: #514438; font-size: 14px; }
+.livora-quantity-row > span { margin-right: 15px; }
+.livora-quantity-row button { flex: 0 0 36px; width: 36px; height: 36px; border: 1px solid #d9cbbc; background: white; color: #604a37; font-size: 20px; cursor: pointer; }
 .livora-quantity-row button:hover { background: #80654f; color: white; }
-.livora-quantity-row strong { min-width: 16px; text-align: center; }
+.livora-quantity-row .livora-quantity-input { width: 44px; min-width: 44px; height: 36px; border: 1px solid #d9cbbc; border-radius: 0; background: #fff; color: #352a24; font: inherit; text-align: center; padding: 0 5px; appearance: textfield; -moz-appearance: textfield; }
+.livora-quantity-row .livora-quantity-input::-webkit-inner-spin-button,
+.livora-quantity-row .livora-quantity-input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.livora-quantity-row .livora-quantity-input:focus { outline: 1px solid #80654f; outline-offset: 1px; position: relative; z-index: 1; }
 .livora-add-cart { width: 100%; padding: 16px 20px; border: 1px solid #80654f; background: #80654f; color: white; font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: .25s; }
 .livora-add-cart:hover { border-color: #5f4836; background: #5f4836; }
 .livora-continue-shopping { display: inline-block; margin-top: 18px; color: #80654f; font-size: 13px; text-decoration: none; }

@@ -10,8 +10,25 @@
  let subtotal=0;
  document.getElementById('checkoutItems').innerHTML=cart.map(item=>{
   const qty=Math.max(1,Number(item.quantity)||1),line=(Number(item.price)||0)*qty;subtotal+=line;
-  return `<div class="checkout-line"><img src="${item.image||'images/livora-logo.png'}" alt=""><div><strong>${item.name}</strong><small>Qty: ${qty}${item.color?' · Color: '+item.color:''}</small></div><span>${money(line)}</span></div>`;
+  return `<div class="checkout-line" data-product-name="${String(item.name).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}" role="link" tabindex="0" aria-label="View details for ${String(item.name).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')} " style="cursor:pointer;"><img src="${item.image||'images/livora-logo.png'}" alt=""><div><strong>${item.name}</strong><small>Qty: ${qty}${item.color?' · Color: '+item.color:''}</small></div><span>${money(line)}</span></div>`;
  }).join('');
+
+ // Let customers open the matching product details from the checkout summary.
+ document.querySelectorAll('#checkoutItems .checkout-line').forEach(row=>{
+  const openDetails=()=>{
+   const productName=row.dataset.productName;
+   if(productName){
+    window.location.href='product-details.html?name='+encodeURIComponent(productName);
+   }
+  };
+  row.addEventListener('click',openDetails);
+  row.addEventListener('keydown',event=>{
+   if(event.key==='Enter'||event.key===' '){
+    event.preventDefault();
+    openDetails();
+   }
+  });
+ });
  document.getElementById('checkoutSubtotal').textContent=money(subtotal);
  document.getElementById('checkoutTotal').textContent=money(subtotal);
  form.addEventListener('submit',function(event){

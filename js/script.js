@@ -633,12 +633,12 @@ function displayProductDetails() {
                 <div class="livora-quantity-row">
                     <span>Quantity</span>
                     <button type="button" onclick="changeDetailsQuantity(-1)" aria-label="Decrease quantity">−</button>
-                    <strong id="detailsQuantity">1</strong>
+                    <input id="detailsQuantity" class="livora-quantity-input" type="number" min="1" step="1" value="1" inputmode="numeric" aria-label="Enter quantity">
                     <button type="button" onclick="changeDetailsQuantity(1)" aria-label="Increase quantity">+</button>
                 </div>
                 <button type="button" class="livora-add-cart" id="detailsAddCart" ${product.available ? '' : 'disabled'}>${product.available ? 'Add to Cart' : 'Currently Unavailable'}</button>
-                <button type="button" class="livora-buy-now" id="detailsBuyNow" ${product.available ? '' : 'disabled'}>Continue to Checkout</button>
-                <a href="products.html" class="livora-continue-shopping">Continue Shopping</a>
+                <button type="button" class="livora-buy-now" id="detailsBuyNow" ${product.available ? '' : 'disabled'}>View Cart</button>
+                <a href="products.html" class="livora-continue-shopping">← Continue Shopping</a>
             </div>
         </div>`;
 
@@ -656,32 +656,13 @@ function displayProductDetails() {
     });
 
     document.getElementById("detailsAddCart").addEventListener("click", function() {
-        const quantity = Number(document.getElementById("detailsQuantity").textContent) || 1;
+        const quantity = Math.max(1, parseInt(document.getElementById("detailsQuantity").value, 10) || 1);
         addToCart(product.name, product.price, quantity, selectedColor);
     });
 
-    // Buy only the selected product and go straight to checkout.
+    // Open the cart so customers can review their items before checkout.
     document.getElementById("detailsBuyNow").addEventListener("click", function() {
-        const quantity = Number(document.getElementById("detailsQuantity").textContent) || 1;
-        const selectedItem = {
-            name: product.name,
-            price: product.price,
-            image: product.image,
-            description: product.description,
-            category: product.category,
-            color: selectedColor,
-            quantity: quantity
-        };
-        // Add this product to the existing cart instead of replacing
-        // the products that were already added.
-        addToCart(
-            selectedItem.name,
-            selectedItem.price,
-            selectedItem.quantity,
-            selectedItem.color
-        );
-
-        window.location.href = "checkout.html";
+        window.location.href = "cart.html";
     });
 
     const detailsWishlistButton = detailsBox.querySelector(".details-wishlist-button");
@@ -711,7 +692,7 @@ function changeDetailsQuantity(change) {
 
     if (!quantityBox) return;
 
-    let quantity = Number(quantityBox.textContent);
+    let quantity = parseInt(quantityBox.value, 10) || 1;
 
     quantity += change;
 
@@ -719,7 +700,7 @@ function changeDetailsQuantity(change) {
         quantity = 1;
     }
 
-    quantityBox.textContent = quantity;
+    quantityBox.value = quantity;
 }
 
 
