@@ -297,13 +297,28 @@ function openProductDetails(productName) {
 // DISPLAY PRODUCTS
 // =====================================
 
-let selectedCategory = "All";
+const requestedCategory = new URLSearchParams(window.location.search).get("category");
+let selectedCategory = products.some(function(product) {
+    return product.category === requestedCategory;
+}) ? requestedCategory : "All";
 
 function displayProducts() {
 
     let container = document.getElementById("productContainer");
 
     if (!container) return;
+
+    let categoryTitle = document.getElementById("categoryTitle");
+    if (categoryTitle) {
+        categoryTitle.textContent = selectedCategory === "All" ? "All Products" : selectedCategory;
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(function(button) {
+        const buttonCategory = button.textContent.trim() === "All Products"
+            ? "All"
+            : button.textContent.trim();
+        button.classList.toggle("active", buttonCategory === selectedCategory);
+    });
 
     let searchInput = document.getElementById("productSearch");
 
@@ -575,6 +590,8 @@ function displayProductDetails() {
             <a href="index.html">Home</a>
             <span aria-hidden="true">/</span>
             <a href="products.html">Products</a>
+            <span aria-hidden="true">/</span>
+            <a href="products.html?category=${encodeURIComponent(product.category)}">${product.category}</a>
             <span aria-hidden="true">/</span>
             <span class="livora-breadcrumb-current" aria-current="page">${product.name}</span>
         </nav>
