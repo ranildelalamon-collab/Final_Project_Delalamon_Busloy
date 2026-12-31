@@ -957,10 +957,25 @@ function updatePage() {
     let navAccount = document.getElementById("navAccount");
 
     if (navAccount) {
-        navAccount.textContent = "Log In";
+        if (user) {
+            navAccount.textContent = "My Account";
+            navAccount.href = "dashboard.html";
+        } else {
+            navAccount.textContent = "Log In";
+            navAccount.href = "login.html";
+        }
     }
 
     if (user && document.getElementById("userAccount")) {
+        if ((window.location.pathname.split("/").pop() || "") === "login.html") {
+            const returnPage = new URLSearchParams(window.location.search).get("return");
+            if (returnPage === "wishlist.html") {
+                window.location.replace("wishlist.html");
+            } else {
+                window.location.replace("dashboard.html");
+            }
+            return;
+        }
 
         show("signInForm", false);
         show("createAccountForm", false);
@@ -1110,7 +1125,8 @@ if (loginForm) {
                 window.location.href = "wishlist.html";
                 return;
             }
-            updatePage();
+            window.location.href = "dashboard.html";
+            return;
 
         } else {
 

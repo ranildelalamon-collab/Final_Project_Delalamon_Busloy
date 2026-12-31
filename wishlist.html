@@ -1,25 +1,97 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LIVORA | Wishlist</title><link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIVORA | My Wishlist</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-account-page="wishlist">
 <header>
- <div class="brand-logo"><a href="index.html"><img src="images/livora-logo.png" alt="LIVORA Logo"></a><h1>LIVORA</h1></div>
- <nav class="site-nav" aria-label="Main navigation">
-  <div class="nav-main"><a href="index.html">Home</a><a href="products.html">Products</a><a href="collection.html">Collection</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
-  <div class="nav-actions"><a href="login.html" class="signin-btn" id="navAccount">Log In</a>
-   <a href="wishlist.html" class="wishlist-link active" aria-label="Wishlist" title="Wishlist"><svg class="wishlist-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.9a5.5 5.5 0 0 0-7.8 0L12 5.9l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.3 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg><span id="wishlistCount" class="wishlist-count" style="display:none;"></span></a>
-   <a href="cart.html" class="cart-link" aria-label="Shopping cart"><svg class="cart-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L21 8H6"/><circle cx="10" cy="20" r="1.35"/><circle cx="18" cy="20" r="1.35"/></svg><span id="cartCount" class="cart-count" style="display:none;"></span></a>
-  </div>
- </nav>
+    <div class="brand-logo">
+        <a href="index.html"><img src="images/livora-logo.png" alt="LIVORA Logo"></a>
+        <h1>LIVORA</h1>
+    </div>
+    <nav class="site-nav" aria-label="Main navigation">
+        <div class="nav-main">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="collection.html">Collection</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div class="nav-actions">
+            <a href="dashboard.html" class="signin-btn" id="navAccount">My Account</a>
+            <a href="wishlist.html" class="wishlist-link active" aria-label="Wishlist" title="Wishlist">
+                <svg class="wishlist-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.9a5.5 5.5 0 0 0-7.8 0L12 5.9l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.3 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+                <span id="wishlistCount" class="wishlist-count" style="display:none"></span>
+            </a>
+            <a href="cart.html" class="cart-link" aria-label="Shopping cart">
+                <svg class="cart-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L21 8H6"/><circle cx="10" cy="20" r="1.35"/><circle cx="18" cy="20" r="1.35"/></svg>
+                <span id="cartCount" class="cart-count" style="display:none"></span>
+            </a>
+        </div>
+    </nav>
 </header>
-<main class="wishlist-page">
- <div class="wishlist-heading"><p class="wishlist-eyebrow">SAVED FOR LATER</p><h1>My Wishlist</h1><p>Your favorite furniture pieces, all in one place.</p></div>
- <div id="wishlistItems" class="wishlist-grid"></div>
- <div id="wishlistEmpty" class="wishlist-empty" style="display:none;"><div class="wishlist-empty-icon">♡</div><h2>Your wishlist is empty</h2><p>Save the furniture you love and find it here whenever you're ready.</p><a href="products.html">Explore Products</a></div>
+
+<main class="customer-account">
+    <aside class="account-sidebar">
+        <div class="account-sidebar-profile">
+            <span class="account-avatar">L</span>
+            <div><strong data-account-name>Customer</strong><small data-account-email></small></div>
+        </div>
+        <p class="account-nav-label">MY ACCOUNT</p>
+        <a class="account-nav-item" href="dashboard.html"><span>▦</span> Overview</a>
+        <a class="account-nav-item" href="my-orders.html"><span>▤</span> My Orders</a>
+        <a class="account-nav-item active" href="wishlist.html"><span>♡</span> My Wishlist</a>
+        <p class="account-nav-label">PERSONAL DETAILS</p>
+        <a class="account-nav-item" href="my-profile.html"><span>♙</span> My Profile</a>
+        <a class="account-nav-item" href="my-addresses.html"><span>⌖</span> My Addresses</a>
+        <p class="account-nav-label">PREFERENCES</p>
+        <a class="account-nav-item" href="settings.html"><span>⚙</span> Settings</a>
+        <a class="account-nav-item" href="terms.html"><span>≡</span> Terms &amp; Conditions</a>
+        <a class="account-nav-item" href="privacy.html"><span>◇</span> Privacy Policy</a>
+        <button class="account-nav-item account-logout" type="button" data-sign-out><span>↪</span> Log Out</button>
+    </aside>
+
+    <section class="account-main">
+        <div class="account-page-heading">
+            <div>
+                <p class="account-eyebrow">YOUR LIVORA ACCOUNT</p>
+                <h1>My Wishlist</h1>
+                <p>Keep the furniture you love together and revisit it whenever you're ready.</p>
+            </div>
+            <a class="account-primary-link" href="products.html">Explore collection</a>
+        </div>
+
+        <section class="account-panel wishlist-panel">
+            <div class="account-panel-heading">
+                <div>
+                    <h2>Saved furniture</h2>
+                    <p>Your personally selected pieces from the LIVORA collection.</p>
+                </div>
+                <a href="products.html">Continue browsing →</a>
+            </div>
+            <div id="wishlistItems" class="wishlist-grid"></div>
+            <div id="wishlistEmpty" class="wishlist-empty account-empty" style="display:none;">
+                <div class="wishlist-empty-icon">♡</div>
+                <h3>Your wishlist is empty</h3>
+                <p>When you find furniture you love, save it here to easily return to it later.</p>
+                <a class="account-primary-link" href="products.html">Explore furniture</a>
+            </div>
+        </section>
+    </section>
 </main>
-<footer><div class="footer-grid"><div><h3>About LIVORA</h3><p>Comfort and style for every home.<br>Thoughtful furniture for everyday living.</p></div><div><h3>Explore</h3><a href="index.html">Home</a><a href="products.html">Products</a><a href="about.html">About</a><a href="login.html">Log In</a></div><div><h3>Contact Us</h3><p>Email: wow@gmail.com</p><p>Hours: Mon - Sat, 9AM - 6PM</p></div></div><p class="copyright">© 2026 LIVORA Furniture Store. All Rights Reserved.</p></footer>
+
+<footer>
+    <div class="footer-grid">
+        <div><h3>About LIVORA</h3><p>Comfort and style for every home.<br>Thoughtful furniture for everyday living.</p></div>
+        <div><h3>Explore</h3><a href="index.html">Home</a><a href="products.html">Products</a><a href="about.html">About</a><a href="login.html">Log In</a></div>
+        <div><h3>Customer Information</h3><a href="terms.html">Terms &amp; Conditions</a><a href="privacy.html">Privacy Policy</a><a href="contact.html">Contact Us</a></div>
+    </div>
+    <p class="copyright">© 2026 LIVORA Furniture Store. All Rights Reserved.</p>
+</footer>
 <script src="js/script.js"></script>
-</body></html>
+<script src="js/account-pages.js"></script>
+</body>
+</html>
