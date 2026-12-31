@@ -35,17 +35,27 @@
  <div id="checkoutEmpty" class="checkout-empty" hidden><h2>Your cart is empty</h2><p>Add an item before proceeding to checkout.</p><a href="products.html">Browse Products</a></div>
  <div class="checkout-layout" id="checkoutLayout">
   <form id="checkoutForm" class="checkout-form" novalidate>
-   <section class="checkout-panel"><div class="panel-heading"><span>01</span><div><h2>Customer Information</h2><p>Who should we contact about this order?</p></div></div>
-    <div class="form-grid"><label class="full-field">Full Name <span>*</span><input name="fullName" type="text" autocomplete="name" required placeholder="Enter your full name"></label>
-    <label>Email Address <span>*</span><input name="email" type="email" autocomplete="email" required placeholder="name@example.com"></label>
-    <label>Phone Number <span>*</span><input name="phone" type="tel" autocomplete="tel" required placeholder="09XX XXX XXXX" pattern="[0-9+() -]{7,20}"></label></div>
+   <section class="checkout-panel"><div class="panel-heading"><span>01</span><div><h2>Customer Information</h2><p>We'll use these details for order updates and delivery coordination.</p></div></div>
+    <div class="form-grid"><label class="full-field">Full Name <span>*</span><input name="fullName" id="checkoutFullName" type="text" autocomplete="name" required placeholder="Enter your full name"></label>
+    <label>Email Address <span>*</span><input name="email" id="checkoutEmail" type="email" autocomplete="email" required placeholder="name@example.com"></label>
+    <label>Contact Number <span>*</span><input name="phone" id="checkoutPhone" type="tel" autocomplete="tel" required placeholder="09XX XXX XXXX" pattern="[0-9+() -]{7,20}"></label></div>
    </section>
-   <section class="checkout-panel"><div class="panel-heading"><span>02</span><div><h2>Delivery Address</h2><p>Where should we deliver your furniture?</p></div></div>
-    <div class="form-grid"><label class="full-field">Street Address / House No. <span>*</span><input name="address" autocomplete="street-address" required placeholder="House number, street, subdivision"></label>
-    <label>City / Municipality <span>*</span><input name="city" required placeholder="City or municipality"></label>
-    <label>Province <span>*</span><input name="province" required placeholder="Province"></label>
-    <label>Postal Code <input name="postalCode" inputmode="numeric" placeholder="Postal code"></label>
-    <label>Delivery Notes <small>(Optional)</small><textarea name="notes" rows="3" placeholder="Landmarks, preferred delivery schedule, or other instructions"></textarea></label></div>
+   <section class="checkout-panel"><div class="panel-heading"><span>02</span><div><h2>Delivery Address</h2><p>Choose one of your saved locations or add a new address.</p></div></div>
+    <div id="savedAddressList" class="saved-address-list"></div>
+    <button type="button" class="checkout-add-address" id="showNewAddress">+ Use a different address</button>
+    <div id="newAddressFields" class="new-address-fields" hidden>
+     <div class="new-address-heading"><strong id="newAddressHeading">New delivery address</strong><button type="button" id="cancelNewAddress" class="checkout-cancel-address">Cancel</button></div>
+     <div class="form-grid"><label>Address Label <span>*</span><input name="addressLabel" id="addressLabel" placeholder="e.g. Home, Work" required></label>
+      <label>Recipient Name <span>*</span><input name="deliveryName" id="deliveryName" autocomplete="shipping name" placeholder="Person receiving the order" required></label>
+      <label>Delivery Contact Number <span>*</span><input name="deliveryPhone" id="deliveryPhone" type="tel" autocomplete="shipping tel" placeholder="09XX XXX XXXX" pattern="[0-9+() -]{7,20}" required></label>
+      <label class="full-field">Street Address / House No. <span>*</span><input name="address" id="deliveryAddress" autocomplete="shipping street-address" placeholder="House number, street, barangay" required></label>
+      <label>City / Municipality <span>*</span><input name="city" id="deliveryCity" placeholder="City or municipality" required></label>
+      <label>Province <span>*</span><input name="province" id="deliveryProvince" placeholder="Province" required></label>
+      <label>Postal Code <input name="postalCode" id="deliveryPostalCode" inputmode="numeric" placeholder="Postal code"></label>
+      <label>Delivery Notes <small>(Optional)</small><textarea name="notes" id="deliveryNotes" rows="3" placeholder="Landmarks or delivery instructions"></textarea></label>
+     </div>
+     <label class="save-address-option"><input type="checkbox" id="saveNewAddress" checked> Save this address to my account for future orders</label>
+    </div>
    </section>
    <section class="checkout-panel"><div class="panel-heading"><span>03</span><div><h2>Payment Method</h2><p>Select how you prefer to pay.</p></div></div>
     <div class="payment-options">
