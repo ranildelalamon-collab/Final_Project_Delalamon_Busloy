@@ -571,16 +571,36 @@ function displayProductDetails() {
     }).join("");
 
     detailsBox.innerHTML = `
+        <nav class="livora-breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="products.html">Products</a>
+            <span aria-hidden="true">/</span>
+            <span class="livora-breadcrumb-current" aria-current="page">${product.name}</span>
+        </nav>
         <div class="livora-product-main">
-            <div class="livora-product-visual">
-                <img src="${product.image}" alt="${product.name}" onerror="this.onerror=null; this.src='images/livora-logo.png';">
+            <div class="livora-product-left">
+                <div class="livora-product-visual">
+                    <img src="${product.image}" alt="${product.name}" onerror="this.onerror=null; this.src='images/livora-logo.png';">
+                    <button type="button" class="product-wishlist-button details-wishlist-button" data-wishlist-name="${product.name}" aria-label="Add to wishlist" aria-pressed="false">♡</button>
+                </div>
+                <section class="livora-recommended-section" aria-label="Related products">
+                    <div class="livora-recommended-layout">
+                        <button type="button" class="recommended-arrow recommended-arrow-prev" id="recommendedPrev" aria-label="Previous products">‹</button>
+                        <div class="livora-recommended-viewport" id="recommendedViewport">
+                            <div class="livora-recommended-grid">
+                                ${recommendedHTML || '<p class="livora-no-recommendations">No other products are available in this category.</p>'}
+                            </div>
+                        </div>
+                        <button type="button" class="recommended-arrow recommended-arrow-next" id="recommendedNext" aria-label="Next products">›</button>
+                    </div>
+                </section>
             </div>
             <div class="livora-product-info">
                 <p class="livora-product-category">${product.category}</p>
                 <h2>${product.name}</h2>
                 <div class="livora-product-rating"><span>${stars}</span><strong>${rating.toFixed(1)}</strong><small>Customer rating</small></div>
                 <p class="livora-product-price">₱${product.price.toLocaleString("en-PH")}</p>
-                <button type="button" class="product-wishlist-button details-wishlist-button" data-wishlist-name="${product.name}" aria-label="Add to wishlist" aria-pressed="false">♡</button>
                 <div class="livora-product-rule"></div>
                 <h3>Product Description</h3>
                 <p class="livora-product-description">${product.description}</p>
@@ -603,23 +623,7 @@ function displayProductDetails() {
                 <button type="button" class="livora-buy-now" id="detailsBuyNow" ${product.available ? '' : 'disabled'}>Continue to Checkout</button>
                 <a href="products.html" class="livora-continue-shopping">Continue Shopping</a>
             </div>
-        </div>
-        <section class="livora-recommended-section" aria-label="Recommended products">
-            <div class="livora-recommended-heading">
-                <p>CURATED FOR YOUR HOME</p>
-                <h3>You May Also Like</h3>
-                <span>Explore more pieces from the ${product.category} collection.</span>
-            </div>
-            <div class="livora-recommended-controls">
-                <button type="button" class="recommended-arrow" id="recommendedPrev" aria-label="Previous products">‹</button>
-                <button type="button" class="recommended-arrow" id="recommendedNext" aria-label="Next products">›</button>
-            </div>
-            <div class="livora-recommended-viewport" id="recommendedViewport">
-                <div class="livora-recommended-grid">
-                    ${recommendedHTML || '<p class="livora-no-recommendations">No other products are available in this category.</p>'}
-                </div>
-            </div>
-        </section>`;
+        </div>`;
 
     let selectedColor = getLivoraProductColors(product.name)[0].name;
 

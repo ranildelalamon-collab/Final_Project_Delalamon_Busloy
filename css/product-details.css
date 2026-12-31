@@ -79,3 +79,232 @@
 .livora-color-swatch.selected { box-shadow: 0 0 0 2px #80654f; transform: scale(1.08); }
 .livora-color-picker p { margin: 11px 0 0; color: #806e60; font-size: 12px; }
 .livora-color-picker p strong { color: #352a24; }
+
+
+/* Product details layout refinements */
+.livora-product-main { align-items: start; gap: clamp(28px, 4vw, 54px); }
+.livora-product-visual { position: relative; height: clamp(440px, 48vw, 560px) !important; min-height: 0 !important; align-self: start; }
+.livora-product-visual img { display: block; width: 100%; height: 100% !important; padding: 0; object-fit: cover; object-position: center; }
+.livora-product-visual .details-wishlist-button { position: absolute; top: 16px; right: 16px; margin: 0; }
+@media (max-width: 760px) {
+    .livora-product-visual { height: clamp(300px, 78vw, 420px) !important; }
+}
+
+
+/* Keep recommendations directly below the product image without resizing it. */
+.livora-product-left { min-width: 0; }
+.livora-product-main { align-items: start; }
+.livora-product-left .livora-recommended-section { margin-top: 30px; padding-top: 24px; border-top: 1px solid #e8dfd5; }
+.livora-product-left .livora-recommended-heading { margin-bottom: 17px; text-align: left; }
+.livora-product-left .livora-recommended-heading p { margin-bottom: 7px; font-size: 10px; letter-spacing: 2px; }
+.livora-product-left .livora-recommended-heading h3 { margin-bottom: 6px; font-size: 23px; line-height: 1.25; }
+.livora-product-left .livora-recommended-heading span { font-size: 12px; line-height: 1.5; }
+.livora-product-left .livora-recommended-controls { margin: -2px 0 12px; }
+.livora-product-left .recommended-arrow { width: 34px; height: 34px; font-size: 22px; }
+.livora-product-left .livora-recommended-grid { gap: 14px; }
+.livora-product-left .livora-recommended-card { flex-basis: calc((100% - 14px) / 2); }
+.livora-product-left .livora-recommended-image { height: 155px; }
+.livora-product-left .livora-recommended-info { padding: 12px; }
+.livora-product-left .livora-recommended-info h4 { margin-bottom: 7px; font-size: 13px; }
+.livora-product-left .livora-recommended-category { font-size: 9px; }
+.livora-product-left .livora-recommended-rating { margin-bottom: 8px; font-size: 11px; }
+.livora-product-left .livora-recommended-price { font-size: 14px; }
+@media (max-width: 760px) {
+    .livora-product-left .livora-recommended-section { margin-top: 26px; }
+    .livora-product-left .livora-recommended-card { flex-basis: calc((100% - 14px) / 2); }
+    .livora-product-left .livora-recommended-image { height: 150px; }
+}
+@media (max-width: 480px) {
+    .livora-product-left .livora-recommended-card { flex-basis: 82%; display: block; }
+    .livora-product-left .livora-recommended-image { height: 175px; }
+}
+
+
+/* Final product-page polish: clean product strip with side navigation. */
+.livora-product-left .livora-product-visual {
+    height: clamp(390px, 39vw, 470px) !important;
+}
+.livora-product-left .livora-recommended-section {
+    margin-top: 24px;
+    padding-top: 0;
+    border-top: 0;
+}
+.livora-product-left .livora-recommended-layout {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+}
+.livora-product-left .livora-recommended-viewport {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding: 3px 1px 12px;
+}
+.livora-product-left .livora-recommended-viewport::-webkit-scrollbar { display: none; }
+.livora-product-left .livora-recommended-grid {
+    display: flex;
+    align-items: stretch;
+    gap: 13px;
+}
+.livora-product-left .livora-recommended-card {
+    flex: 0 0 calc((100% - 13px) / 2);
+    scroll-snap-align: start;
+    border-color: #e9e1d8;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(53,42,36,.035);
+}
+.livora-product-left .livora-recommended-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 17px rgba(53,42,36,.09);
+}
+.livora-product-left .livora-recommended-image { height: 145px; }
+.livora-product-left .livora-recommended-info { padding: 12px 13px 14px; }
+.livora-product-left .recommended-arrow {
+    position: static;
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0 3px;
+    border-radius: 50%;
+    font-size: 22px;
+    line-height: 1;
+    box-shadow: 0 2px 7px rgba(53,42,36,.07);
+}
+@media (max-width: 760px) {
+    .livora-product-left .livora-product-visual { height: clamp(300px, 72vw, 390px) !important; }
+    .livora-product-left .livora-recommended-image { height: 135px; }
+}
+@media (max-width: 480px) {
+    .livora-product-left .livora-recommended-card { flex-basis: 82%; }
+    .livora-product-left .livora-recommended-image { height: 175px; }
+}
+
+/* Final refinement: compact breadcrumb and balanced three-item recommendation strip. */
+.product-details-section {
+    padding-top: 22px;
+}
+.livora-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 22px;
+    color: #9a8d81;
+    font-size: 13px;
+    line-height: 1.5;
+}
+.livora-breadcrumb a {
+    color: #80654f;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+.livora-breadcrumb a:hover { color: #b18a68; }
+.livora-breadcrumb > span[aria-hidden="true"] { color: #c5b9ad; }
+.livora-breadcrumb-current {
+    color: #514438;
+    font-weight: 600;
+}
+
+/* Keep the existing hero image dimensions; only tighten the space above it. */
+.livora-product-left .livora-product-visual {
+    height: clamp(390px, 39vw, 470px) !important;
+}
+
+/* Three evenly sized product cards sit beneath the main image. */
+.livora-product-left .livora-recommended-layout {
+    position: relative;
+    display: block;
+    width: 100%;
+}
+.livora-product-left .livora-recommended-viewport {
+    width: 100%;
+    padding: 2px 0 12px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+}
+.livora-product-left .livora-recommended-grid {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+}
+.livora-product-left .livora-recommended-card {
+    flex: 0 0 calc((100% - 24px) / 3);
+    min-width: 0;
+    scroll-snap-align: start;
+}
+.livora-product-left .livora-recommended-image {
+    height: 118px;
+}
+.livora-product-left .livora-recommended-info {
+    padding: 10px 11px 12px;
+}
+.livora-product-left .livora-recommended-info h4 {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    min-height: 38px;
+    font-size: 12px;
+    line-height: 1.45;
+}
+.livora-product-left .livora-recommended-category {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* Arrows overlay the strip's edges and become clearer on hover/focus. */
+.livora-product-left .recommended-arrow {
+    position: absolute;
+    z-index: 3;
+    top: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 42px;
+    padding: 0 0 3px;
+    transform: translateY(-50%);
+    border: 1px solid rgba(255,255,255,.55);
+    border-radius: 7px;
+    background: rgba(53,42,36,.38);
+    color: #fff;
+    font-size: 27px;
+    line-height: 1;
+    opacity: .48;
+    box-shadow: 0 2px 9px rgba(35,27,22,.12);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    transition: opacity .2s ease, background .2s ease, transform .2s ease;
+}
+.livora-product-left .recommended-arrow-prev { left: 7px; }
+.livora-product-left .recommended-arrow-next { right: 7px; }
+.livora-product-left .livora-recommended-layout:hover .recommended-arrow,
+.livora-product-left .recommended-arrow:focus-visible {
+    opacity: .95;
+    background: rgba(53,42,36,.72);
+}
+.livora-product-left .recommended-arrow:hover {
+    opacity: 1;
+    background: #604a37;
+    transform: translateY(-50%) scale(1.04);
+}
+
+@media (max-width: 760px) {
+    .product-details-section { padding-top: 20px; }
+    .livora-breadcrumb { margin-bottom: 18px; font-size: 12px; }
+    .livora-product-left .livora-recommended-card { flex-basis: calc((100% - 12px) / 2); }
+    .livora-product-left .livora-recommended-image { height: 135px; }
+}
+@media (max-width: 480px) {
+    .livora-product-left .livora-recommended-card { flex-basis: 78%; }
+    .livora-product-left .livora-recommended-image { height: 165px; }
+}
