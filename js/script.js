@@ -672,8 +672,15 @@ function displayProductDetails() {
             color: selectedColor,
             quantity: quantity
         };
-        localStorage.setItem("cart", JSON.stringify([selectedItem]));
-        updateCartCount();
+        // Add this product to the existing cart instead of replacing
+        // the products that were already added.
+        addToCart(
+            selectedItem.name,
+            selectedItem.price,
+            selectedItem.quantity,
+            selectedItem.color
+        );
+
         window.location.href = "checkout.html";
     });
 
