@@ -75,3 +75,11 @@
 .saved-ticket-card button:hover{background:#80654f}
 .saved-ticket-empty{padding:17px;background:#fffdfa;border:1px solid #e9e1d8;color:#82766c;font-size:12px}
 @media(max-width:560px){.saved-ticket-card{align-items:flex-start;flex-direction:column}.saved-ticket-card button{width:100%}}
+
+
+/* Clear keyboard focus for saved-ticket actions */
+.saved-ticket-card button:focus-visible,
+.order-track-form button:focus-visible {
+    outline: 3px solid #b99a7d;
+    outline-offset: 3px;
+}

@@ -73,8 +73,10 @@
                 const savedOrder = savedOrders.find(order => order.reference === button.dataset.openTicket);
                 if (!savedOrder) return;
                 referenceInput.value = savedOrder.reference;
-                phoneInput.value = savedOrder.customer?.phone || savedOrder.deliveryAddress?.phone || '';
-                trackForm.requestSubmit();
+                phoneInput.value = '';
+                result.hidden = true;
+                message.textContent = 'Ticket number loaded. Enter the contact number used at checkout, then select View order status.';
+                phoneInput.focus();
             }));
         }
 
