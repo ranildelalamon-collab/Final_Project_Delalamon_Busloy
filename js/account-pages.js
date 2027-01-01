@@ -30,7 +30,7 @@
     const settings = read('livoraSettings_' + emailKey, { emailUpdates: true, orderUpdates: true });
 
     if (page === 'dashboard') {
-        const pending = orders.filter(order => !/delivered|completed/i.test(order.status || '')).length;
+        const pending = orders.filter(order => !/delivered|completed|cancelled/i.test(order.status || '')).length;
         const completed = orders.filter(order => /delivered|completed/i.test(order.status || '')).length;
         document.getElementById('metricOrders').textContent = orders.length;
         document.getElementById('metricPending').textContent = pending;
@@ -38,13 +38,13 @@
         document.getElementById('metricWishlist').textContent = wishlist.length;
         const recent = document.getElementById('recentOrders');
         const sorted = [...orders].sort((a,b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0)).slice(0, 4);
-        recent.innerHTML = sorted.length ? sorted.map(order => `<tr><td>${safe(order.reference || 'Order')}</td><td>${new Date(order.createdAt).toLocaleDateString('en-PH')}</td><td>${money(order.subtotal)}</td><td><span class="account-status">${safe(order.status || 'Pending')}</span></td></tr>`).join('') : '<tr><td colspan="4" class="account-empty-cell">You have no orders yet. Your purchases will appear here.</td></tr>';
+        recent.innerHTML = sorted.length ? sorted.map(order => `<tr><td>${safe(order.reference || 'Order')}</td><td>${new Date(order.createdAt).toLocaleDateString('en-PH')}</td><td>${money(order.subtotal)}</td><td><span class="account-status">${safe(order.status || 'Pending')}</span></td><td><a class="account-order-track-link" href="track-order.html?order=${encodeURIComponent(order.reference || '')}&phone=${encodeURIComponent(order.customer?.phone || order.deliveryAddress?.phone || '')}">Track order →</a></td></tr>`).join('') : '<tr><td colspan="5" class="account-empty-cell">You have no orders yet. Your purchases will appear here.</td></tr>';
     }
 
     if (page === 'orders') {
         const target = document.getElementById('ordersList');
         const sorted = [...orders].sort((a,b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
-        target.innerHTML = sorted.length ? sorted.map(order => `<article class="account-order-card"><div class="account-order-top"><div><span class="account-muted">ORDER REFERENCE</span><h3>${safe(order.reference || 'LIVORA Order')}</h3><p>${new Date(order.createdAt).toLocaleString('en-PH')}</p></div><span class="account-status">${safe(order.status || 'Pending confirmation')}</span></div><div class="account-order-items">${(order.items || []).map(item => `<div><img src="${safe(item.image || 'images/livora-logo.png')}" alt=""><span>${safe(item.name)} <small>× ${Number(item.quantity) || 1}</small></span><strong>${money((Number(item.price) || 0) * (Number(item.quantity) || 1))}</strong></div>`).join('')}</div><div class="account-order-bottom"><span>Payment: ${safe(order.payment || 'Not specified')}</span><strong>Total: ${money(order.subtotal)}</strong></div></article>`).join('') : '<div class="account-empty"><h3>No orders yet</h3><p>When you place an order, its details and status will appear here.</p><a class="account-primary-link" href="products.html">Explore furniture</a></div>';
+        target.innerHTML = sorted.length ? sorted.map(order => `<article class="account-order-card"><div class="account-order-top"><div><span class="account-muted">ORDER REFERENCE</span><h3>${safe(order.reference || 'LIVORA Order')}</h3><p>${new Date(order.createdAt).toLocaleString('en-PH')}</p></div><span class="account-status">${safe(order.status || 'Pending confirmation')}</span></div><div class="account-order-items">${(order.items || []).map(item => `<div><img src="${safe(item.image || 'images/livora-logo.png')}" alt=""><span>${safe(item.name)} <small>× ${Number(item.quantity) || 1}</small></span><strong>${money((Number(item.price) || 0) * (Number(item.quantity) || 1))}</strong></div>`).join('')}</div><div class="account-order-bottom"><span>Payment: ${safe(order.payment || 'Not specified')}</span><strong>Total: ${money(order.subtotal)}</strong></div><a class="account-order-track-link" href="track-order.html?order=${encodeURIComponent(order.reference || '')}&phone=${encodeURIComponent(order.customer?.phone || order.deliveryAddress?.phone || '')}">View delivery progress →</a></article>`).join('') : '<div class="account-empty"><h3>No orders yet</h3><p>When you place an order, its details and status will appear here.</p><a class="account-primary-link" href="products.html">Explore furniture</a></div>';
     }
 
     if (page === 'profile') {

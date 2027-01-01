@@ -4912,3 +4912,91 @@ nav a.cart-link:hover {
 @media (max-width: 390px) {
     .customer-account .wishlist-grid { grid-template-columns: 1fr; }
 }
+
+
+/* =====================================
+   LIVORA DASHBOARD - READABILITY REFINEMENT
+   Slightly larger typography while preserving the existing layout.
+===================================== */
+body[data-account-page] .account-sidebar-profile strong { font-size: 14px; }
+body[data-account-page] .account-sidebar-profile small { font-size: 12px; line-height: 1.45; }
+body[data-account-page] .account-nav-label { font-size: 10px; letter-spacing: 1.35px; }
+body[data-account-page] .account-nav-item { font-size: 13px; }
+body[data-account-page] .account-eyebrow { font-size: 11px; }
+body[data-account-page] .account-page-heading p:not(.account-eyebrow) { font-size: 14px; }
+body[data-account-page] .account-primary-link { font-size: 12px; }
+body[data-account-page] .account-metrics small { font-size: 12px; }
+body[data-account-page] .account-panel-heading p { font-size: 13px; }
+body[data-account-page] .account-panel-heading > a { font-size: 12px; }
+body[data-account-page] .account-table th { font-size: 11px; }
+body[data-account-page] .account-table td { font-size: 13px; }
+body[data-account-page] .account-status { font-size: 11px; }
+body[data-account-page] .account-shortcuts strong { font-size: 13px; }
+body[data-account-page] .account-shortcuts small { font-size: 12px; }
+@media (max-width: 680px) {
+    body[data-account-page] .account-nav-item { font-size: 12px; }
+    body[data-account-page] .account-page-heading p:not(.account-eyebrow) { font-size: 13px; }
+    body[data-account-page] .account-metrics small { font-size: 11px; }
+    body[data-account-page] .account-table td { font-size: 12px; }
+}
+
+
+/* LIVORA CUSTOMER ACCOUNT - CONSISTENT TYPOGRAPHY ACROSS ALL SECTIONS */
+body[data-account-page] .account-order-top h3 { font-size: 20px; }
+body[data-account-page] .account-order-top p,
+body[data-account-page] .account-order-bottom,
+body[data-account-page] .account-order-items > div { font-size: 13px; line-height: 1.6; }
+body[data-account-page] .account-muted { font-size: 10px; }
+body[data-account-page] .account-order-items small { font-size: 12px; }
+body[data-account-page] .account-address-card strong,
+body[data-account-page] .account-form label,
+body[data-account-page] .account-check-row strong { font-size: 13px; }
+body[data-account-page] .account-address-card p,
+body[data-account-page] .account-form input,
+body[data-account-page] .account-form-message { font-size: 13px; }
+body[data-account-page] .account-check-row small,
+body[data-account-page] .account-form > small { font-size: 12px; }
+body[data-account-page] .account-order-track-link { display: inline-block; margin-top: 14px; color: #806044; font-size: 12px; font-weight: 600; text-decoration: none; }
+body[data-account-page] .account-order-track-link:hover { text-decoration: underline; }
+@media (max-width: 680px) {
+    body[data-account-page] .account-order-top p,
+    body[data-account-page] .account-order-bottom,
+    body[data-account-page] .account-order-items > div,
+    body[data-account-page] .account-address-card p { font-size: 12px; }
+}
+
+/* ===== ORDER TRACKING HOME SHORTCUT ===== */
+.home-track-shortcut{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:34px auto;padding:27px clamp(22px,5vw,65px);width:min(84%,1200px);background:#F8F5F0;border:1px solid #E9E0D7}
+.home-track-shortcut .home-label{margin-bottom:7px}
+.home-track-shortcut h2{font:normal clamp(23px,2.5vw,30px) Georgia,serif;color:#352A24;margin:0 0 7px}
+.home-track-shortcut p:not(.home-label){font-size:13px;line-height:1.6;color:#786D65;margin:0}
+.home-track-shortcut .shop-btn{white-space:nowrap}
+.dashboard-track-callout{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 22px;margin:0 0 22px;background:#F8F5F0;border:1px solid #E9E0D7}
+.dashboard-track-callout h2{font:normal 21px Georgia,serif;color:#352A24;margin:5px 0}
+.dashboard-track-callout p{font-size:12px;color:#786D65;margin:0}
+.dashboard-track-callout .account-primary-link{white-space:nowrap}
+.account-table td .account-order-track-link{font-size:11px;white-space:nowrap}
+@media(max-width:650px){.home-track-shortcut,.dashboard-track-callout{align-items:flex-start;flex-direction:column;width:auto;margin:20px 16px;padding:22px}.home-track-shortcut .shop-btn,.dashboard-track-callout .account-primary-link{width:100%;text-align:center;box-sizing:border-box}}
+/* ===== LIVORA STORE PAGE ===== */
+.livora-store-page{color:#352A24}
+.store-hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(24px,5vw,65px);padding:clamp(42px,6vw,78px) 8%;background:#F8F5F0}
+.store-hero h1{font:normal clamp(32px,3.8vw,48px)/1.15 Georgia,serif;max-width:560px;margin:10px 0 16px}
+.store-hero p:not(.home-label){font-size:14px;line-height:1.8;color:#786D65;max-width:520px;margin-bottom:23px}
+.store-hero-image{height:clamp(260px,31vw,390px);overflow:hidden;background:#E9E0D7}
+.store-hero-image img{width:100%;height:100%;object-fit:cover;display:block}
+.store-details-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:clamp(35px,5vw,62px) 8%;max-width:1280px;margin:auto}
+.store-info-card{padding:25px;background:#fff;border:1px solid #E9E0D7;min-width:0}
+.store-card-label{font-size:10px;font-weight:700;letter-spacing:2px;color:#A47B58}
+.store-info-card h2,.store-visit-note h2{font:normal 25px Georgia,serif;color:#352A24;margin:10px 0 12px}
+.store-info-card p{font-size:13px;line-height:1.75;color:#786D65;margin:0 0 10px}
+.store-hours,.store-contact-list{list-style:none;padding:0;margin:15px 0 0}
+.store-hours li,.store-contact-list li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #F0EAE4;font-size:12px}
+.store-hours span,.store-contact-list span{color:#786D65}
+.store-hours strong,.store-contact-list strong{color:#49392E;text-align:right}
+.store-sample-note{font-size:11px!important;color:#998A7D!important;font-style:italic}
+.store-text-link{display:inline-block;margin-top:8px;color:#A47B58;font-size:12px;font-weight:700;text-decoration:none}
+.store-text-link:hover{color:#352A24;text-decoration:underline}
+.store-visit-note{text-align:center;padding:45px 20px 55px;background:#F8F5F0}
+.store-visit-note h2{font-size:30px;margin:8px 0}
+.store-visit-note>p:not(.home-label){font-size:13px;color:#786D65;margin:0 auto 20px;line-height:1.7}
+@media(max-width:760px){.store-hero{grid-template-columns:1fr;padding:38px 22px}.store-hero-image{height:260px}.store-details-grid{grid-template-columns:1fr;padding:30px 18px}.store-info-card{padding:21px}}

@@ -64,12 +64,15 @@
    deliveryAddress.notes='';
   }
   const data=Object.fromEntries(new FormData(form).entries());
-  const reference='LVR-'+Date.now().toString().slice(-8);
-  const order={reference,customer:{fullName:data.fullName,email:data.email,phone:data.phone,address:deliveryAddress.address,city:deliveryAddress.city,province:deliveryAddress.province,postalCode:deliveryAddress.postalCode||'',notes:deliveryAddress.notes||'',deliveryName:deliveryAddress.fullName,deliveryPhone:deliveryAddress.phone,addressLabel:deliveryAddress.label},deliveryAddress,payment:data.payment,items:cart,subtotal,createdAt:new Date().toISOString(),status:'Pending confirmation'};
+  const createdAt=new Date().toISOString();
+  const ticketSuffix=Math.floor(100000+Math.random()*900000);
+  const reference='LVR-'+createdAt.slice(0,10).replace(/-/g,'')+'-'+ticketSuffix;
+  const initialStatus='Pending confirmation';
+  const order={reference,customer:{fullName:data.fullName,email:data.email,phone:data.phone,isGuest:!user,address:deliveryAddress.address,city:deliveryAddress.city,province:deliveryAddress.province,postalCode:deliveryAddress.postalCode||'',notes:deliveryAddress.notes||'',deliveryName:deliveryAddress.fullName,deliveryPhone:deliveryAddress.phone,addressLabel:deliveryAddress.label},deliveryAddress,payment:data.payment,items:cart,subtotal,createdAt,status:initialStatus,statusHistory:[{status:initialStatus,updatedAt:createdAt,note:'Your order has been received and is waiting for store confirmation.'}]};
   const orders=read('livoraOrders',[]);orders.push(order);localStorage.setItem('livoraOrders',JSON.stringify(orders));
   localStorage.removeItem('cart');
   layout.hidden=true;success.hidden=false;
-  success.innerHTML=`<h2>Thank you, ${safe(data.fullName)}.</h2><p>Your order details have been saved in this browser for demonstration. LIVORA would contact you to confirm delivery arrangements and any delivery charge.</p><div class="order-reference">${reference}</div><p><strong>Deliver to:</strong> ${safe(deliveryAddress.label||'Delivery address')}<br>${safe(deliveryAddress.address)}, ${safe(deliveryAddress.city)}, ${safe(deliveryAddress.province)}<br><strong>Order subtotal:</strong> ${money(subtotal)}<br><strong>Payment:</strong> ${safe(data.payment)}<br><strong>Status:</strong> Pending confirmation</p><a href="products.html">Continue Shopping</a>`;
+  success.innerHTML=`<h2>Thank you, ${safe(data.fullName)}.</h2><p>Your order has been recorded. Keep this order ticket number and the contact number you provided at checkout. You can use both to check the latest delivery update, even without a LIVORA account.</p><div class="order-reference">${reference}</div><p><strong>Deliver to:</strong> ${safe(deliveryAddress.label||'Delivery address')}<br>${safe(deliveryAddress.address)}, ${safe(deliveryAddress.city)}, ${safe(deliveryAddress.province)}<br><strong>Order subtotal:</strong> ${money(subtotal)}<br><strong>Payment:</strong> ${safe(data.payment)}<br><strong>Status:</strong> ${initialStatus}</p><a href="track-order.html?order=${encodeURIComponent(reference)}">Track this order</a> <a href="products.html">Continue Shopping</a><small class="checkout-demo-note">Project demo: order tracking is stored in this browser. A shared database is needed for tracking across devices.</small>`;
   if(typeof updateCartCount==='function')updateCartCount();
  });
 })();
