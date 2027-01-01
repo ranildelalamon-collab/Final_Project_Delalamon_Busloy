@@ -5000,3 +5000,67 @@ body[data-account-page] .account-order-track-link:hover { text-decoration: under
 .store-visit-note h2{font-size:30px;margin:8px 0}
 .store-visit-note>p:not(.home-label){font-size:13px;color:#786D65;margin:0 auto 20px;line-height:1.7}
 @media(max-width:760px){.store-hero{grid-template-columns:1fr;padding:38px 22px}.store-hero-image{height:260px}.store-details-grid{grid-template-columns:1fr;padding:30px 18px}.store-info-card{padding:21px}}
+
+
+/* LIVORA Store page — embedded showroom map */
+.store-map-section{max-width:1280px;margin:0 auto;padding:clamp(34px,5vw,60px) 8% 48px;color:#352A24}
+.store-map-heading{text-align:center;margin:0 auto 22px;max-width:650px}
+.store-map-heading h2{font:normal 30px Georgia,serif;color:#352A24;margin:8px 0 10px}
+.store-map-heading>p:not(.home-label){font-size:13px;line-height:1.7;color:#786D65;margin:0}
+.store-map-frame{height:clamp(290px,38vw,430px);position:relative;overflow:hidden;border:1px solid #E9E0D7;background:#E9E0D7}
+.store-map-frame iframe{display:block;width:100%;height:100%;border:0}
+.store-map-pin-label{position:absolute;left:50%;top:50%;transform:translate(-50%,-125%);display:flex;align-items:center;gap:10px;padding:10px 14px;background:#fff;border:1px solid #E9E0D7;box-shadow:0 3px 14px rgba(53,42,36,.16);white-space:nowrap;pointer-events:none}
+.store-map-pin-label:after{content:"";position:absolute;left:50%;bottom:-7px;width:12px;height:12px;background:#fff;border-right:1px solid #E9E0D7;border-bottom:1px solid #E9E0D7;transform:translateX(-50%) rotate(45deg)}
+.store-map-pin-dot{width:12px;height:12px;flex:0 0 12px;border-radius:50%;background:#A47B58;box-shadow:0 0 0 5px rgba(164,123,88,.16)}
+.store-map-pin-label strong,.store-map-pin-label small{display:block}
+.store-map-pin-label strong{font-size:12px;color:#352A24}
+.store-map-pin-label small{font-size:10px;color:#786D65;margin-top:2px}
+.store-map-footer{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:15px 2px 0}
+.store-map-footer p{font-size:12px;line-height:1.7;color:#786D65;margin:0}
+.store-map-footer p strong{color:#49392E}
+.store-map-footer .store-text-link{margin:0;white-space:nowrap}
+.store-map-disclaimer{text-align:center;margin:12px 0 0!important}
+@media(max-width:760px){.store-map-section{padding:30px 18px 38px}.store-map-heading h2{font-size:26px}.store-map-frame{height:300px}.store-map-footer{align-items:flex-start;flex-direction:column;gap:8px}.store-map-pin-label{transform:translate(-50%,-125%) scale(.92)}}
+
+
+/* LIVORA Store page — compact, aligned showroom layout */
+.store-location-layout{max-width:1280px;margin:0 auto;padding:38px 6% 42px;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:start;gap:clamp(24px,3.2vw,42px);color:#352A24}
+.store-location-map-column{min-width:0;position:relative;align-self:start}
+.store-map-heading{text-align:left;margin:0 0 16px;max-width:none}
+.store-map-heading h2,.store-info-heading h2{font:normal clamp(25px,2.5vw,31px)/1.2 Georgia,serif;color:#352A24;margin:7px 0 8px}
+.store-map-heading>p:not(.home-label),.store-info-heading>p:not(.home-label){font-size:13px;line-height:1.65;color:#786D65;margin:0}
+.store-map-frame{height:clamp(300px,34vw,410px);position:relative;overflow:hidden;border:1px solid #E9E0D7;background:#E9E0D7}
+.store-map-frame iframe{display:block;width:100%;height:100%;border:0}
+.store-map-pin-label{position:absolute;left:50%;top:50%;transform:translate(-50%,-125%);display:flex;align-items:center;gap:10px;padding:10px 14px;background:#fff;border:1px solid #E9E0D7;box-shadow:0 3px 14px rgba(53,42,36,.16);white-space:nowrap;pointer-events:none}
+.store-map-pin-label:after{content:"";position:absolute;left:50%;bottom:-7px;width:12px;height:12px;background:#fff;border-right:1px solid #E9E0D7;border-bottom:1px solid #E9E0D7;transform:translateX(-50%) rotate(45deg)}
+.store-map-pin-dot{width:11px;height:11px;flex:0 0 11px;border-radius:50%;background:#A47B58;box-shadow:0 0 0 5px rgba(164,123,88,.16)}
+.store-map-pin-label strong,.store-map-pin-label small{display:block}
+.store-map-pin-label strong{font-size:12px;color:#352A24}
+.store-map-pin-label small{font-size:10px;color:#786D65;margin-top:2px}
+.store-map-footer{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 1px 0}
+.store-map-footer p{font-size:12px;line-height:1.6;color:#786D65;margin:0}
+.store-map-footer p strong{color:#49392E}
+.store-map-footer .store-text-link{margin:0;white-space:nowrap}
+.store-location-info-column{min-width:0;display:flex;flex-direction:column;gap:12px}
+.store-info-heading{padding:0 0 5px}
+.store-info-heading h2{max-width:480px}
+.store-info-heading>p:not(.home-label){max-width:520px}
+.store-location-info-column .store-info-card{padding:17px 19px;margin:0;background:#fff;border:1px solid #E9E0D7}
+.store-location-info-column .store-info-card h3{font:normal 20px Georgia,serif;color:#352A24;margin:6px 0 7px}
+.store-location-info-column .store-info-card p{font-size:12px;line-height:1.65;color:#786D65;margin:0}
+.store-location-info-column .store-hours{margin:7px 0 0}
+.store-location-info-column .store-hours li{padding:8px 0;font-size:11px}
+.store-location-info-column .store-text-link{margin-top:9px}
+.store-visit-note{padding:32px 20px 38px}
+.store-visit-note h2{font-size:27px}
+@media(max-width:850px){.store-location-layout{grid-template-columns:1fr;gap:25px;padding:30px 22px 36px}.store-location-map-column{position:static}.store-map-frame{height:330px}.store-location-info-column{gap:10px}}
+@media(max-width:520px){.store-location-layout{padding:26px 18px 30px}.store-map-frame{height:280px}.store-map-footer{align-items:flex-start;flex-direction:column;gap:7px}.store-location-info-column .store-info-card{padding:15px 16px}.store-map-heading h2,.store-info-heading h2{font-size:26px}}
+
+
+/* Store page finishing fixes: keep the map in the normal page flow and make the CTA visible. */
+.livora-store-page .store-location-map-column{position:relative;top:auto;align-self:start}
+.livora-store-page .store-map-frame{touch-action:pan-y}
+.livora-store-page .store-visit-note .shop-btn{background:#A47B58;color:#fff;border:1px solid #A47B58;padding:13px 27px;font-weight:600;letter-spacing:.2px}
+.livora-store-page .store-visit-note .shop-btn:hover{background:#352A24;border-color:#352A24;color:#fff}
+.livora-store-page .store-hero .shop-btn{background:#A47B58;color:#fff;border:1px solid #A47B58;padding:13px 27px}
+.livora-store-page .store-hero .shop-btn:hover{background:#352A24;border-color:#352A24;color:#fff}
